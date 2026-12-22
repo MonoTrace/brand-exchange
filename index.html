@@ -308,6 +308,8 @@ button.nm:active:not(:disabled),.news li button:active{transform:scale(.985)}
 #curtain .cs{margin:22px auto 0;width:min(92vw,680px);text-align:left;font-size:clamp(13px,1.8vw,16px)}
 #curtain .cs>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 6px;border-top:2px solid rgba(255,255,255,.14);align-items:baseline}
 #curtain .cs>div>span:not(:first-child){text-align:right}
+#curtain .cs>div>span:nth-child(n+3),#curtain .cs .cs-t>b{white-space:nowrap}
+@media(max-width:600px){#curtain .cs{font-size:12px}#curtain .cs>div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:6px;padding:9px 2px}}
 #curtain .cs .cs-h{font-size:12px;color:var(--mute);border-top:0}
 #curtain .cs .cs-t{display:flex;justify-content:space-between;font-size:clamp(16px,2.2vw,20px);font-weight:700;border-top:3px solid currentColor}
 #curtain .cs b{font-weight:700}
