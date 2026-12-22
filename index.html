@@ -230,6 +230,7 @@ html.pixel .rv h3 .ic{display:grid;place-items:center;flex:none;width:30px;heigh
 .rv .rvb{display:flex;align-items:center;gap:6px}
 .rv .lg{width:24px;height:24px;font-size:12px;border-width:1.5px}
 html.pixel .rv .lg{border-width:2px}
+.lg.px,html.pixel .lg.px,html.floor .lg.px{border:none;background:transparent;padding:2px;image-rendering:pixelated}
 .rv li:first-child{border-top:0}
 .rv ol{list-style:none;margin:0;padding:0}
 .rv li{display:grid;grid-template-columns:30px minmax(0,1fr) auto 44px auto;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
@@ -961,6 +962,10 @@ const PXMAP={
  insider:['...KKKKKK...','..KKKKKKKK..','.KKssssssKK.','.KXXXsXXXK..','.KssssssssK.','.KsssMMsssK.','.KKssssssKK.','..KKKKKKKK..','..KKKGGKKK..','.KKKKKKKKKK.','.KKKKKKKKKK.','.KKKKKKKKKK.']
 };
 const PXSKIN={chatgpt:['#f1c27d','#2b1d14'],claude:['#f5d0a9','#6b4a2b'],gemini:['#e0ac69','#e0b23a'],naver:['#c68642','#2b1d14'],insider:['#d9a066','#1f1830']};
+/* 브랜드 자리 그림: 업종별 오리지널 픽셀 그림, 브랜드마다 색만 다름 (실제 로고 아님) */
+const BRPX={"ramen": ["..L...L...L.", "...L...L....", "..L...L...L.", "............", "YYYYYYYYYYYY", "DBBBBBBBBBBD", ".BBBBBBBBBB.", ".BBLLBBBBBB.", "..BBBBBBBB..", "...BBBBBB...", "....DDDD....", "............"], "coffee": ["...L..L.....", "....L..L....", "...L..L.....", ".DDDDDDDD...", ".BBBBBBBBDD.", ".BBBBBBBB..D", ".BLBBBBBB..D", ".BLBBBBBBDD.", ".BBBBBBBB...", "..BBBBBB....", "DDDDDDDDDD..", "............"], "dining": ["............", "...BBBBBB...", "..BBLBBLBB..", ".BBBBBBBBBB.", ".GGGGGGGGGG.", ".YYYYYYYYYY.", ".DDDDDDDDDD.", ".DDDDDDDDDD.", ".BBBBBBBBBB.", "..BBBBBBBB..", "............", "............"], "shoes": ["............", "............", ".BBBB.......", ".BLLB.......", ".BBBBB......", ".BBLBBBB....", ".BBBLBBBBB..", ".BBBBBBBBBBB", ".BBBBBBBBBBB", "WWWWWWWWWWWW", "DDDDDDDDDDDD", "............"], "snacks": ["..DDDDDDDD..", "..BBBBBBBB..", ".BBBBBBBBBB.", ".BBLLLLLLBB.", ".BBLYYYYLBB.", ".BBLYYYYLBB.", ".BBLLLLLLBB.", ".BBBBBBBBBB.", ".BBBBBBBBBB.", "..BBBBBBBB..", "..DDDDDDDD..", "............"]};
+const BRCOL=['#e8453c','#f0a030','#f2d24b','#5cc46b','#3fb8c9','#5b7cf0','#9b6bf0','#e86fb0','#c98a4b','#8fd14f'];
+function brandPx(id){const sec=D.secOf[id],m=BRPX[sec];if(!m)return '';let hsh=0;for(const ch of id)hsh=(hsh*31+ch.charCodeAt(0))>>>0;const pal={B:BRCOL[hsh%BRCOL.length],D:'#1a1426',L:'#f6ecd2',W:'#f6ecd2',Y:'#f2d24b',G:'#5cc46b'};let r='';m.forEach((row,y)=>{let x=0;while(x<12){const c=row[x];let n=1;while(x+n<12&&row[x+n]===c)n++;if(pal[c])r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[c]}"/>`;x+=n}});return `<svg width="100%" height="100%" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 function pxAvatar(id,accent,size){
  const m=PXMAP[id];if(!m)return '';const [skin,hair]=PXSKIN[id];
  const pal={s:skin,H:hair,E:'#1a1426',M:'#8a3b2e',C:'#2c2f4a',W:'#f6ecd2',T:accent,G:id==='insider'?'#ffc844':'#1a1426',P:accent,K:'#1f1830',X:'#000',A:accent,D:'#1a1426',L:'#f6ecd2'};
@@ -1099,7 +1104,7 @@ function viewTrade(){
   const p=price(id),c=p/ref(id)-1,h=S.hold[id],rk=D.RK[id][w];
   const pl=h?(p-h.avg)*h.q:0;
   return `<div class="row${tradeFx&&tradeFx.id===id?' fx-'+tradeFx.k:''}">
-   <button class="nm" data-a="chart" data-v="${id}" aria-expanded="${isOpen(id)}"><span class="rk n">${rk}</span><span class="lg" aria-hidden="true">${D.nameOf[id][0].toUpperCase()}</span><div><b>${D.nameOf[id]}<span class="cv" aria-hidden="true">${isOpen(id)?'▴':'▾'}</span></b><small>지난 발표 ${rk}위 · <span class="gs">GenRank 점수 ${D.T[id][w].toFixed(1)}${GTIP}</span>${D.kind[id]==='new'?'<span class="rise"><i aria-hidden="true">▲</i>라이징</span>':''}</small></div></button>
+   <button class="nm" data-a="chart" data-v="${id}" aria-expanded="${isOpen(id)}"><span class="rk n">${rk}</span><span class="lg px" aria-hidden="true">${brandPx(id)}</span><div><b>${D.nameOf[id]}<span class="cv" aria-hidden="true">${isOpen(id)?'▴':'▾'}</span></b><small>지난 발표 ${rk}위 · <span class="gs">GenRank 점수 ${D.T[id][w].toFixed(1)}${GTIP}</span>${D.kind[id]==='new'?'<span class="rise"><i aria-hidden="true">▲</i>라이징</span>':''}</small></div></button>
    <div class="px"><b class="n ${tone(c)}" data-px="${id}">${p.toLocaleString('ko-KR')}</b><small class="n ${tone(c)}">${arrow(c)} ${pct(c)}</small></div>
    <div class="hd">${h?`<b class="n">${h.q}주</b><small class="n ${tone(pl)}">평가손익 ${pl>=0?'+':''}${Math.round(pl).toLocaleString('ko-KR')}원</small>`:'<small>보유 없음</small>'}</div>
    <div class="bt"><button class="buy" data-a="buy" data-v="${id}">매수</button><button class="sell" data-a="sell" data-v="${id}" ${h?'':'disabled'}>매도</button><span class="pvw" aria-hidden="true">${(()=>{const bn=Math.min(S.qty,Math.floor(S.cash/p)),sn=h?Math.min(S.qty,h.q):0;return `<span class="pv pv-b">${bn>0?`<small>${bn}주 · 현금에서 빠짐</small><b class="n up">−${(bn*p).toLocaleString('ko-KR')}원</b>`:'<small>현금이 부족합니다</small>'}</span>${sn?`<span class="pv pv-s"><small>${sn}주 · 현금으로 들어옴</small><b class="n dn">+${(sn*p).toLocaleString('ko-KR')}원</b></span>`:''}`})()}</span></div>
@@ -1150,7 +1155,7 @@ function viewReveal(){
  const w=S.week,L=S.last;
  const secs=D.sectors.map(s=>{
   const ids=s.ids.slice().sort((a,b)=>D.RK[a][w+1]-D.RK[b][w+1]);
-  return `<div class="rv"><h3><span class="rvt"><span class="ic">${icon(s.id)}</span>${s.name}</span>${D.hotSec[w].includes(s.id)?' <span class="nb">이번 주 격변</span>':''}${grC(s.id)}</h3><ol>${ids.map(id=>{const ch=D.RK[id][w]-D.RK[id][w+1],c=D.T[id][w+1]/D.T[id][w]-1,h=S.hold[id];return `<li><span class="rk n">${D.RK[id][w+1]}</span><b class="rvb"><span class="lg" aria-hidden="true">${D.nameOf[id][0].toUpperCase()}</span>${D.nameOf[id]}</b>${grE(id,'↗')}${h?'<i class="mine">보유</i>':''}<span class="n mv ${tone(ch)}">${ch?arrow(ch)+Math.abs(ch):'–'}</span><span class="n gs ${tone(c)}" >${D.T[id][w+1].toFixed(1)}점 <small>${pct(c)}</small>${GTIP}</span></li>`}).join('')}</ol>
+  return `<div class="rv"><h3><span class="rvt"><span class="ic">${icon(s.id)}</span>${s.name}</span>${D.hotSec[w].includes(s.id)?' <span class="nb">이번 주 격변</span>':''}${grC(s.id)}</h3><ol>${ids.map(id=>{const ch=D.RK[id][w]-D.RK[id][w+1],c=D.T[id][w+1]/D.T[id][w]-1,h=S.hold[id];return `<li><span class="rk n">${D.RK[id][w+1]}</span><b class="rvb"><span class="lg px" aria-hidden="true">${brandPx(id)}</span>${D.nameOf[id]}</b>${grE(id,'↗')}${h?'<i class="mine">보유</i>':''}<span class="n mv ${tone(ch)}">${ch?arrow(ch)+Math.abs(ch):'–'}</span><span class="n gs ${tone(c)}" >${D.T[id][w+1].toFixed(1)}점 <small>${pct(c)}</small>${GTIP}</span></li>`}).join('')}</ol>
   <p class="hits">${AIS.filter(a=>S.rep[`${w}:${s.id}:${a.id}`]).map(a=>`${a.name} 적중 ${Math.round(D.acc[w][s.id][a.id]*100)}%`).join(' · ')||'산 리포트 없음'}</p></div>`}).join('');
  const dv=L.after-L.before;
  const last=w+1>=NW;
