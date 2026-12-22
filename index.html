@@ -952,18 +952,18 @@ function stockValue(){return Object.entries(S.hold).reduce((s,[id,h])=>s+h.q*pri
 const assets=()=>S.cash+stockValue();
 function toast(t,k){toastEl.dataset.k=k||'';toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('on'),1800)}
 function save(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
-/* 픽셀 스타일용 초상화 (12×12, 직접 그린 원본 캐릭터) */
+/* 픽셀 스타일용 애널리스트 아이콘 (12×12, 직접 그린 오리지널: 트로피·저울·보석·말풍선) */
 const PXMAP={
- chatgpt:['...HHHHHH...','..HHHHHHHH..','..HHssssss..','..sEssssEs..','..ssssssss..','..sssMMsss..','...ssssss...','....ssss....','..CCWTTWCC..','.CCCWTTWCCC.','.CCCCTTCCCC.','.CCCCCCCCCC.'],
- claude:['....HHHH....','..HHHHHHHH..','..HssssssH..','..sGGssGGs..','..ssssssss..','..sssMMsss..','...ssssss...','....ssss....','..CCWTTWCC..','.CCCWTTWCCC.','.CCCCTTCCCC.','.CCCCCCCCCC.'],
- gemini:['.H.H.HH.H.H.','.HHHHHHHHHH.','..HHssssHH..','..sEssssEs..','..ssssssss..','..ssMMMMss..','...ssssss...','....ssss....','..CCWTTWCC..','.CCCWTTWCCC.','.CCCCTTCCCC.','.CCCCCCCCCC.'],
- naver:['...PPPPPP...','..PPPPPPPPPP','..HssssssH..','..sEssssEs..','..ssssssss..','..sssMMsss..','...ssssss...','....ssss....','..CCWTTWCC..','.CCCWTTWCCC.','.CCCCTTCCCC.','.CCCCCCCCCC.'],
+ chatgpt:['............','..A..AA..A..','..AA.AA.AA..','..AAAAAAAA..','..ALAAAALA..','..AAAAAAAA..','..DDDDDDDD..','..AAAAAAAA..','...AAAAAA...','....AAAA....','....DDDD....','...AAAAAA...'],
+ claude:['.....AA.....','.....AA.....','AAAAAAAAAAAA','.A...AA...A.','.A...AA...A.','A.A..AA..A.A','AAA..AA..AAA','LLL..AA..LLL','.....AA.....','.....AA.....','...AAAAAA...','..AAAAAAAA..'],
+ gemini:['............','...AAAAAA...','..ALAAAALA..','.AAAAAAAAAA.','DDDDDDDDDDDD','.AAAAAAAAAA.','..AAAAAAAA..','...AAAAAA...','....AAAA....','.....AA.....','............','............'],
+ naver:['............','.AAAAAAAAAA.','AAAAAAAAAAAA','AAAAAAAAAAAA','AALLALLALLAA','AALLALLALLAA','AAAAAAAAAAAA','.AAAAAAAAAA.','..AAA.......','..AA........','..A.........','............'],
  insider:['...KKKKKK...','..KKKKKKKK..','.KKssssssKK.','.KXXXsXXXK..','.KssssssssK.','.KsssMMsssK.','.KKssssssKK.','..KKKKKKKK..','..KKKGGKKK..','.KKKKKKKKKK.','.KKKKKKKKKK.','.KKKKKKKKKK.']
 };
 const PXSKIN={chatgpt:['#f1c27d','#2b1d14'],claude:['#f5d0a9','#6b4a2b'],gemini:['#e0ac69','#e0b23a'],naver:['#c68642','#2b1d14'],insider:['#d9a066','#1f1830']};
 function pxAvatar(id,accent,size){
  const m=PXMAP[id];if(!m)return '';const [skin,hair]=PXSKIN[id];
- const pal={s:skin,H:hair,E:'#1a1426',M:'#8a3b2e',C:'#2c2f4a',W:'#f6ecd2',T:accent,G:id==='insider'?'#ffc844':'#1a1426',P:accent,K:'#1f1830',X:'#000'};
+ const pal={s:skin,H:hair,E:'#1a1426',M:'#8a3b2e',C:'#2c2f4a',W:'#f6ecd2',T:accent,G:id==='insider'?'#ffc844':'#1a1426',P:accent,K:'#1f1830',X:'#000',A:accent,D:'#1a1426',L:'#f6ecd2'};
  let r='';m.forEach((row,y)=>{let x=0;while(x<12){const c=row[x];let n=1;while(x+n<12&&row[x+n]===c)n++;if(pal[c])r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[c]}"/>`;x+=n}});
  return `<svg class="av pxav" width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 }
