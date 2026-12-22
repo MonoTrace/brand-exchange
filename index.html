@@ -710,6 +710,23 @@ html.pixel .an .rep li:first-child{border-top:0}
 html.pixel .an .rep em{border:2px solid #1a1426;box-shadow:2px 2px 0 #1a1426}
 html.pixel .an .rep em.up{background:var(--pink);color:#fff}
 html.pixel .an .rep em.dn{background:var(--sky);color:#1a1426}
+/* 휴대폰: 금액·점수·브랜드 이름이 중간에서 끊기지 않게 */
+#curtain .cs .n,#curtain .cs b,#curtain .cs [data-f]{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.nm b,.gs,.px b,.px small,.hd b,.hd small{overflow-wrap:normal}
+.gs{white-space:nowrap}
+@media(max-width:600px){
+ #curtain .cs{width:100%;font-size:13px}
+ #curtain .cs>div{grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;padding:8px 2px}
+ #curtain .cs .cs-h{font-size:11px}
+ #curtain .cs .cs-h>span{white-space:nowrap}
+ .row{grid-template-columns:minmax(0,1fr) auto}
+ .row>.nm{grid-column:1/-1;grid-row:1}
+ .row>.px{grid-column:2;grid-row:2;align-self:center}
+ .row>.hd{grid-column:1;grid-row:2;align-self:center}
+ .row>.bt{grid-column:1/-1;grid-row:3;justify-content:flex-end}
+ .nm b{white-space:nowrap}
+ .nm small{white-space:normal}
+}
 </style>
 </head>
 <body>
