@@ -710,6 +710,16 @@ html.pixel .an .rep li:first-child{border-top:0}
 html.pixel .an .rep em{border:2px solid #1a1426;box-shadow:2px 2px 0 #1a1426}
 html.pixel .an .rep em.up{background:var(--pink);color:#fff}
 html.pixel .an .rep em.dn{background:var(--sky);color:#1a1426}
+/* 휴대폰·태블릿: 업종 탭 다섯 개를 옆으로 밀지 않고 한 화면에 */
+@media(max-width:900px){
+ .mkts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;padding:6px 6px 0;gap:4px}
+ .mk,html.pixel .mk,html.floor .mk{min-width:0;padding:8px 2px 6px;min-height:70px;align-items:center;text-align:center}
+ .mk .t{flex-direction:column;gap:4px;align-items:center}
+ .mk .ic{width:26px;height:26px}
+ .mk .ic svg{width:18px;height:18px}
+ .mk .mn,html.pixel .mk .mn,html.floor .mk .mn{font-size:14px;white-space:nowrap}
+ .mk .ms{font-size:11px;justify-content:center;gap:2px;white-space:nowrap}
+}
 /* 정산표: 보유 수량은 항상 종목 이름 밑 줄에 */
 #curtain .cs>div:not(.cs-h):not(.cs-t)>span:first-child>b{display:block}
 #curtain .cs .p1h{display:none}
