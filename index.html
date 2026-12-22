@@ -810,7 +810,7 @@ function makeSampleEditions(seed){
 /* GenRank API 실시간 데이터: /api/genrank (Netlify 서버 함수가 키를 숨기고 대신 부릅니다).
    받지 못하면(미리보기 화면 등) 위에 저장해 둔 점수로 그대로 돌아갑니다.
    게임 종목 하나에 GenRank 항목 여러 개가 있으면 평균을 씁니다. */
-let GR_LIVE=false;
+let GR_LIVE=false,GR_STALE=false;
 const wkKo=s=>{const [y,m,d]=s.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
 const GMAP={shin:['농심-신라면'],buldak:['불닭볶음면'],carbo:['까르보불닭'],teumsae:['팔도-틈새라면-빨계떡'],cupnoodle:['오뚜기-컵누들','오뚜기-컵누들-매콤한맛'],shinred:['신라면-더-레드'],
  sbux:['스타벅스'],momos:['모모스커피'],terarosa:['테라로사'],bluebottle:['블루보틀'],mega:['메가커피'],fritz:['프릳츠'],
@@ -835,7 +835,7 @@ function applyLive(j){
   }
  }
  SECTORS.forEach(sec=>sec.brands.forEach(b=>{b[4]=next[b[0]];b[2]=next[b[0]][0]}));
- REAL_WEEKS=weeks.slice();GR_LIVE=true;return true;
+ REAL_WEEKS=weeks.slice();GR_LIVE=true;GR_STALE=!!j.stale;return true;
 }
 async function loadLive(){
  if(!/^https?:$/.test(location.protocol)||/claude\.(ai|site)|claudeusercontent/.test(location.hostname))return;
@@ -1086,7 +1086,7 @@ function viewIntro(){
  </section>
  
  <div class="cta start-cta"><button class="go big" data-a="start">${S.week||S.day||S.trades||S.spent?`${S.week+1}주차 ${DAYS[S.day]}요일부터 이어 하기`:'8주 시즌 시작하기'}</button>${S.week||S.day||S.trades||S.spent?'<button class="ghost" data-a="again">처음부터 하기</button>':''}</div>
- <p class="sample">순위와 점수는 GenRank.com의 실제 데이터입니다(${wkKo(REAL_WEEKS[0])}~${wkKo(REAL_WEEKS[REAL_WEEKS.length-1])}, ${GR_LIVE?'GenRank API에서 방금 받은 값':'저장해 둔 값'}). 기사, 애널리스트 리포트, 인사이더 정보는 게임용으로 지어낸 것입니다. 출처: GenRank.com</p>`;
+ <p class="sample">순위와 점수는 GenRank.com의 실제 데이터입니다(${wkKo(REAL_WEEKS[0])}~${wkKo(REAL_WEEKS[REAL_WEEKS.length-1])}, ${GR_LIVE?(GR_STALE?'GenRank API에서 마지막으로 받아 둔 값':'GenRank API에서 방금 받은 값'):'저장해 둔 값'}). 기사, 애널리스트 리포트, 인사이더 정보는 게임용으로 지어낸 것입니다. 출처: GenRank.com</p>`;
 }
 function hood(size=40){return pxAvatar('insider','#ffc844',size)+`<svg class="av av-o" width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5c8a"/><path d="M8 36 Q8 8 20 7 Q32 8 32 36 Z" fill="#0a2540"/><ellipse cx="20" cy="21" rx="7.5" ry="9" fill="#1b3a5e"/><rect x="13" y="18" width="14" height="4" rx="2" fill="#ff5c8a"/></svg>`}
 function chart(id){
