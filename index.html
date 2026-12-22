@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>브랜드 증권거래소 프로토타입</title>
+<title>브랜드 증권거래소 | AI가 추천하는 브랜드 순위로 하는 주식 게임</title>
+<meta name="description" content="AI 답변에서 브랜드가 얼마나 추천되는지(GenRank 점수)를 주가로 삼는 웹 주식 게임. 라면, 커피, 외식, 운동화, 과자 다섯 업종. 순위·점수 출처: GenRank.com">
+<meta property="og:title" content="브랜드 증권거래소">
+<meta property="og:image" content="/og.png">
 <meta name="claude:search" content="AI 서비스가 추천하는 브랜드 순위를 주가로 삼는 웹 주식 게임 프로토타입입니다. 라면, 커피, 외식, 운동화, 과자 다섯 업종의 브랜드 주식을 월·수·금에 사고팔고, 일요일 순위 발표에서 결과를 확인합니다. 무료 헤드라인, 유료 AI 애널리스트 리포트, 암시장 인사이더 정보를 보고 판단하는 증권 앱 모양의 게임입니다. 순위와 점수는 GenRank.com의 실제 주간 데이터입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1196,7 +1199,7 @@ const act={
  newseason(){const seed=Math.floor(Math.random()*1e9)+1;S=fresh(seed);D=buildSeason(seed);S.phase='trade';render();scrollTo(0,0)}
 };
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#curtain')&&curtain.classList.contains('up')&&!curtain.classList.contains('skip')&&Date.now()<+curtain.dataset.end){curtain.classList.add('skip');if(curtain._end)curtain._end();return}let b=e.target.closest('[data-a]');if(!b&&!e.target.closest('.bt')){const r=e.target.closest('.rows .row:not(.th)');b=r&&r.querySelector('button.nm')}if(!b||b.disabled)return;const f=act[b.dataset.a];if(f)f(b.dataset.v)});
-function boot(data){S=data&&data.seed&&data.v===2?data:fresh(20260906);D=buildSeason(S.seed);render();if(S.phase==='reveal')sunRise()}
+function boot(data){S=data&&data.seed&&data.v===2?data:fresh(20260906);{const pm=location.pathname.match(/^\/s\/([a-z]+)/);if(pm&&SECTORS.some(s=>s.id===pm[1]))S.sec=pm[1];}D=buildSeason(S.seed);render();if(S.phase==='reveal')sunRise()}
 const hot=window.claude?.hot;
 loadLive().finally(()=>{if(hot&&hot.ready)hot.ready(boot);else boot(hot?.data??{});});
 }

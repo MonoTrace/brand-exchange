@@ -23,6 +23,15 @@ AI가 추천하는 브랜드 순위(GenRank 점수)를 주가로 삼는 웹 주�
 - API를 받지 못하면 페이지에 저장해 둔 점수로 돌아갑니다.
 - 화면의 종목 그래프, 순위 발표, 업종 표에는 해당 GenRank 브랜드(`/ko-kr/e/{slug}`)와 카테고리(`/ko-kr/c/{key}`) 페이지 링크가 있습니다.
 
+## 검색 노출 (서버 렌더링)
+
+`netlify/functions/page.mjs`가 `/`와 업종별 주소 `/s/ramen`, `/s/coffee`, `/s/dining`, `/s/shoes`, `/s/snacks`를 서버에서 그립니다.
+
+- 첫 HTML에 업종별 GenRank 순위 상위 10개(브랜드 이름, 점수, 지난주 대비 변화)와 GenRank 브랜드·카테고리 페이지 링크가 들어 있습니다.
+- 페이지마다 `title`, `description`, `canonical`, Open Graph(`og:title`, `og:description`, `og:image`), 구조화 데이터(JSON-LD)를 넣습니다.
+- 게임 화면(`app.html`)은 그 위에 자바스크립트로 뜨고, 업종 주소로 들어오면 그 업종이 먼저 열립니다.
+- `robots.txt`, `sitemap.xml`, 공유 미리보기 이미지 `og.png`가 있습니다.
+
 ## 배포
 
 1. 이 폴더를 GitHub 저장소로 올립니다.
