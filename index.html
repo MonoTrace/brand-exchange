@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>브랜드 증권거래소 | AI가 추천하는 브랜드 순위로 하는 주식 게임</title>
+<title>브랜드 증권거래소 프로토타입</title>
 <meta name="description" content="AI 답변에서 브랜드가 얼마나 추천되는지(GenRank 점수)를 주가로 삼는 웹 주식 게임. 라면, 커피, 외식, 운동화, 과자 다섯 업종. 순위·점수 출처: GenRank.com">
 <meta property="og:title" content="브랜드 증권거래소">
 <meta property="og:image" content="/og.png">
@@ -525,9 +525,9 @@ html.pixel .an .say,html.pixel .ins .say{color:var(--gold)!important}
 html.pixel .ins:has(.say){box-shadow:4px 4px 0 #1a1426,0 0 18px 3px color-mix(in srgb,#a46bff 60%,transparent)}
 html.pixel .an.got{border-color:var(--ac,#1a1426)!important;box-shadow:4px 4px 0 #1a1426,0 0 18px 3px color-mix(in srgb,var(--ac,#5ec8ff) 60%,transparent)}
 /* 애널리스트 리포트 버튼: 카드 대표색의 진한 버전 + 두꺼운 검은 테두리 */
-html.pixel .an .ghost{background:color-mix(in srgb,var(--ac,#5ec8ff) 28%,#0b0812);color:color-mix(in srgb,var(--ac,#5ec8ff) 65%,#fff);border:3px solid #000;box-shadow:3px 3px 0 #000}
-@media(hover:hover){html.pixel .an .ghost:hover:not(:disabled){background:color-mix(in srgb,var(--ac,#5ec8ff) 45%,#0b0812);transform:translate(1px,1px);box-shadow:2px 2px 0 #000}}
-html.pixel .an .ghost:active:not(:disabled){transform:translate(3px,3px);box-shadow:none}
+html.pixel .an .ghost{background:var(--ac,#5ec8ff);color:#1a1426;font-weight:700;border:3px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.4),3px 3px 0 #000}
+@media(hover:hover){html.pixel .an .ghost:hover:not(:disabled){background:color-mix(in srgb,var(--ac,#5ec8ff) 78%,#fff);transform:translate(1px,1px);box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),inset 3px 3px 0 rgba(255,255,255,.4),2px 2px 0 #000}}
+html.pixel .an .ghost:active:not(:disabled){transform:translate(3px,3px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.3)}
 html.pixel .rep li{border-top:2px solid #2a2240}
 html.pixel .an.fresh,html.pixel .ins.fresh{animation:flip .6s var(--spring) both;will-change:transform,opacity;backface-visibility:hidden}
 /* 신문은 그대로 종이, 테두리만 픽셀 */
@@ -673,6 +673,16 @@ html.floor .gs:hover::before{border-width:0 1px 1px 0}html.floor .nm .gs:hover::
 html.pixel .gs{--tb:#1a1426;--tl:var(--gold)}
 html.pixel .gs:hover .gt{border-radius:0;border-width:3px;box-shadow:4px 4px 0 #000;font-family:Galmuri11,"Noto Sans KR",sans-serif;font-size:12.5px;line-height:1.7}
 html.pixel .gs:hover::before{display:none}
+/* GenRank 설명 상자: 살짝 튀어 오르며 나타나고, 안쪽 줄이 차례로 올라옴 */
+@keyframes gtin{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes gtdn{from{opacity:0;transform:translateY(-8px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes gtrow{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.gs:hover .gt{animation:gtin .32s var(--spring) both;transform-origin:calc(100% - 20px) 100%}
+.nm .gs:hover .gt{animation-name:gtdn;transform-origin:20px 0}
+.gs:hover::before{animation:fadein .2s var(--ease) .1s both}
+.gs:hover .gt>*{animation:gtrow .32s var(--ease) both;animation-delay:.08s}
+.gs:hover .gt>:nth-child(2){animation-delay:.14s}.gs:hover .gt>:nth-child(3){animation-delay:.2s}.gs:hover .gt>:nth-child(4){animation-delay:.26s}
+
 .gs .gt b.gt-h{display:block;font-size:14px;font-weight:700;color:var(--tl);text-decoration:none}
 .gs .gt .gt-d{display:block}
 .gs .gt .gt-r{display:flex;gap:10px;align-items:baseline;padding-top:7px;border-top:1px solid color-mix(in srgb,var(--tl) 30%,transparent)}
@@ -686,6 +696,18 @@ html.pixel .gs:hover::before{display:none}
 html.floor .rise{border-radius:0;background:none;border:1px solid var(--pink);animation:none}
 html.pixel .rise{border-radius:0;background:var(--pink);color:#fff;font-family:Galmuri11,"Noto Sans KR",sans-serif;box-shadow:2px 2px 0 #1a1426;animation:none}
 html.pixel .rise i{animation-timing-function:steps(2)}
+/* 애널리스트 카드: 픽셀 느낌 더하기 (도트 무늬 바탕, 계단식 입체 테두리, 픽셀 글꼴, 네모 의견 배지) */
+html.pixel .an{background-image:repeating-conic-gradient(rgba(0,0,0,.14) 0 25%,transparent 0 50%);background-size:4px 4px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.1),4px 4px 0 #1a1426}
+html.pixel .an.got{box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.1),4px 4px 0 #1a1426,0 0 18px 3px color-mix(in srgb,var(--ac,#5ec8ff) 60%,transparent)}
+html.pixel .an .ah{padding-bottom:10px;border-bottom:3px solid #1a1426}
+html.pixel .ins .ah{padding-bottom:10px;border-bottom:3px solid #a46bff}
+html.pixel .an .ah b,html.pixel .an .ds,html.pixel .an .ah small,html.pixel .an .rep{font-family:Galmuri11,"Noto Sans KR",sans-serif}
+html.pixel .an .ds,html.pixel .ins>p:not(.say){color:#fff}
+html.pixel .an .rep li{border-top:2px dashed color-mix(in srgb,var(--ac,#1a1426) 40%,#1a1426)}
+html.pixel .an .rep li:first-child{border-top:0}
+html.pixel .an .rep em{border:2px solid #1a1426;box-shadow:2px 2px 0 #1a1426}
+html.pixel .an .rep em.up{background:var(--pink);color:#fff}
+html.pixel .an .rep em.dn{background:var(--sky);color:#1a1426}
 </style>
 </head>
 <body>
@@ -721,9 +743,9 @@ const AIS=[
 let REAL_WEEKS=["2026-10-25", "2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-11-29", "2026-12-06", "2026-12-13", "2026-12-20"];
 const SECTORS=[
  {id:'ramen',name:'라면',p:'신제품 라면',vol:0.55,skill:{chatgpt:.9,claude:.72,gemini:.4,naver:.5},
-  brands:[['shin','신라면',92.7,'top',[92.7, 97.7, 92.2, 104.2, 103.6, 101.6, 111.6, 109.6, 118.7]],['buldak','불닭볶음면',95.7,'mid',[95.7, 96.8, 93.0, 96.6, 93.1, 99.8, 103.7, 109.7, 116.6]],['carbo','까르보불닭',59.6,'mid',[59.6, 48.1, 44.6, 48.9, 49.8, 49.9, 51.9, 45.6, 42.1]],['teumsae','틈새라면',11.7,'new',[11.7, 24.0, 23.7, 31.8, 44.6, 52.0, 58.4, 59.8, 56.2]],['cupnoodle','컵누들',55.0,'mid',[55.0, 48.7, 48.5, 42.9, 41.8, 39.1, 39.8, 40.9, 37.4]]]},
+  brands:[['shin','신라면',92.7,'top',[92.7, 97.7, 92.2, 104.2, 103.6, 101.6, 111.6, 109.6, 118.7]],['buldak','불닭볶음면',95.7,'mid',[95.7, 96.8, 93.0, 96.6, 93.1, 99.8, 103.7, 109.7, 116.6]],['carbo','까르보불닭',59.6,'mid',[59.6, 48.1, 44.6, 48.9, 49.8, 49.9, 51.9, 45.6, 42.1]],['teumsae','틈새라면',11.7,'new',[11.7, 24.0, 23.7, 31.8, 44.6, 52.0, 58.4, 59.8, 56.2]],['cupnoodle','컵누들',55.0,'mid',[55.0, 48.7, 48.5, 42.9, 41.8, 39.1, 39.8, 40.9, 37.4]],['shinred','신라면 더 레드',40.5,'mid',[40.5, 46.7, 52.7, 43.3, 55.8, 63.2, 57.0, 53.2, 52.5]]]},
  {id:'coffee',name:'커피',p:'시즌 음료',vol:0.8,skill:{chatgpt:.5,claude:.62,gemini:.7,naver:.9},
-  brands:[['sbux','스타벅스',48.2,'mid',[48.2, 46.8, 44.3, 62.6, 52.1, 69.8, 84.1, 87.8, 95.4]],['momos','모모스커피',143.9,'top',[143.9, 101.1, 83.0, 75.4, 73.4, 72.3, 79.6, 82.9, 80.0]],['terarosa','테라로사',89.2,'mid',[89.2, 65.8, 70.3, 62.2, 59.2, 69.3, 70.6, 62.5, 52.5]],['bluebottle','블루보틀',31.7,'mid',[31.7, 32.1, 40.2, 44.9, 48.7, 51.2, 49.4, 51.9, 47.9]],['mega','메가커피',22.1,'new',[22.1, 36.6, 36.2, 36.1, 31.6, 33.0, 34.3, 41.0, 47.6]]]},
+  brands:[['sbux','스타벅스',48.2,'mid',[48.2, 46.8, 44.3, 62.6, 52.1, 69.8, 84.1, 87.8, 95.4]],['momos','모모스커피',143.9,'top',[143.9, 101.1, 83.0, 75.4, 73.4, 72.3, 79.6, 82.9, 80.0]],['terarosa','테라로사',89.2,'mid',[89.2, 65.8, 70.3, 62.2, 59.2, 69.3, 70.6, 62.5, 52.5]],['bluebottle','블루보틀',31.7,'mid',[31.7, 32.1, 40.2, 44.9, 48.7, 51.2, 49.4, 51.9, 47.9]],['mega','메가커피',22.1,'new',[22.1, 36.6, 36.2, 36.1, 31.6, 33.0, 34.3, 41.0, 47.6]],['fritz','프릳츠',80.3,'mid',[80.3, 57.6, 56.9, 40.2, 39.8, 51.6, 58.9, 53.1, 53.0]]]},
  {id:'dining',name:'외식',p:'신메뉴',vol:0.8,skill:{chatgpt:.55,claude:.65,gemini:.5,naver:.92},
   brands:[['momstouch','맘스터치',104.5,'mid',[104.5, 104.4, 104.7, 92.3, 92.8, 94.7, 98.2, 104.4, 111.0]],['burgerking','버거킹',86.3,'mid',[86.3, 92.8, 92.4, 93.0, 91.9, 92.0, 94.0, 92.9, 92.4]],['yupdduk','엽기떡볶이',109.2,'top',[109.2, 108.9, 109.8, 97.8, 95.6, 97.1, 91.9, 92.3, 89.4]],['bbq','BBQ',88.6,'mid',[88.6, 92.6, 89.8, 81.2, 81.6, 84.8, 87.1, 88.1, 87.6]],['bhc','bhc',102.3,'mid',[102.3, 95.6, 97.6, 86.1, 84.7, 84.1, 80.6, 89.6, 86.1]],['salady','샐러디',72.0,'new',[72.0, 80.1, 85.8, 82.4, 84.8, 89.2, 89.0, 90.3, 92.7]]]},
  {id:'shoes',name:'운동화',p:'러닝화',vol:1.1,skill:{chatgpt:.4,claude:.55,gemini:.92,naver:.45},
@@ -790,8 +812,8 @@ function makeSampleEditions(seed){
    게임 종목 하나에 GenRank 항목 여러 개가 있으면 평균을 씁니다. */
 let GR_LIVE=false;
 const wkKo=s=>{const [y,m,d]=s.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
-const GMAP={shin:['농심-신라면'],buldak:['불닭볶음면'],carbo:['까르보불닭'],teumsae:['팔도-틈새라면-빨계떡'],cupnoodle:['오뚜기-컵누들','오뚜기-컵누들-매콤한맛'],
- sbux:['스타벅스'],momos:['모모스커피'],terarosa:['테라로사'],bluebottle:['블루보틀'],mega:['메가커피'],
+const GMAP={shin:['농심-신라면'],buldak:['불닭볶음면'],carbo:['까르보불닭'],teumsae:['팔도-틈새라면-빨계떡'],cupnoodle:['오뚜기-컵누들','오뚜기-컵누들-매콤한맛'],shinred:['신라면-더-레드'],
+ sbux:['스타벅스'],momos:['모모스커피'],terarosa:['테라로사'],bluebottle:['블루보틀'],mega:['메가커피'],fritz:['프릳츠'],
  momstouch:['맘스터치'],burgerking:['버거킹'],yupdduk:['동대문-엽기떡볶이'],bbq:['bbq'],bhc:['bhc'],salady:['샐러디'],
  nike:['나이키'],nb:['뉴발란스','뉴발란스-530'],asics:['asics-2','아식스-젤-카야노'],hoka:['hoka-2','hoka-bondi','호카-본디-9'],adidas:['아디다스-samba-og'],skechers:['skechers'],
  vintz:['빈츠'],saeukkang:['새우깡'],pocachip:['포카칩','orion-pocachip-original','포카칩-어니언'],chocoheim:['초코하임'],honeybutter:['허니버터칩'],protein:['프롬잇-프로틴칩']};
@@ -924,7 +946,7 @@ const START=1000000,RPT=50000,QTYS=[1,5,20],DAYS=['월','수','금'];
 let prevQty=null,tradeFx=null,S,D,lastKey=null,dayKey=null,rowsIn=false,justOpened=null,newBuy=null,prevStat=[],prevPx={};
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const GR='https://www.genrank.com/ko-kr';
-const GSLUG={shin:'농심-신라면',buldak:'불닭볶음면',carbo:'까르보불닭',teumsae:'팔도-틈새라면-빨계떡',cupnoodle:'오뚜기-컵누들',sbux:'스타벅스',momos:'모모스커피',terarosa:'테라로사',bluebottle:'블루보틀',mega:'메가커피',momstouch:'맘스터치',burgerking:'버거킹',yupdduk:'동대문-엽기떡볶이',bbq:'bbq',bhc:'bhc',salady:'샐러디',nike:'나이키',nb:'뉴발란스',asics:'asics-2',hoka:'hoka-2',adidas:'아디다스-samba-og',skechers:'skechers',vintz:'빈츠',saeukkang:'새우깡',pocachip:'포카칩',chocoheim:'초코하임',honeybutter:'허니버터칩',protein:'프롬잇-프로틴칩'};
+const GSLUG={shin:'농심-신라면',buldak:'불닭볶음면',carbo:'까르보불닭',teumsae:'팔도-틈새라면-빨계떡',cupnoodle:'오뚜기-컵누들',shinred:'신라면-더-레드',sbux:'스타벅스',momos:'모모스커피',terarosa:'테라로사',bluebottle:'블루보틀',mega:'메가커피',fritz:'프릳츠',momstouch:'맘스터치',burgerking:'버거킹',yupdduk:'동대문-엽기떡볶이',bbq:'bbq',bhc:'bhc',salady:'샐러디',nike:'나이키',nb:'뉴발란스',asics:'asics-2',hoka:'hoka-2',adidas:'아디다스-samba-og',skechers:'skechers',vintz:'빈츠',saeukkang:'새우깡',pocachip:'포카칩',chocoheim:'초코하임',honeybutter:'허니버터칩',protein:'프롬잇-프로틴칩'};
 const GCAT={ramen:'products-food-instant',coffee:'products-food-coffee',dining:'services-restaurant-brands',shoes:'products-fashion-shoes',snacks:'products-food-snacks'};
 const grE=(id,t)=>GSLUG[id]?`<a class="grl" href="${GR}/e/${encodeURIComponent(GSLUG[id])}" target="_blank" rel="noopener" title="GenRank.com에서 이 브랜드 보기">${t||'GenRank ↗'}</a>`:'';
 const grC=(sid,t)=>GCAT[sid]?`<a class="grl" href="${GR}/c/${GCAT[sid]}" target="_blank" rel="noopener" title="GenRank.com에서 이 업종 순위 보기">${t||'GenRank ↗'}</a>`:'';
@@ -958,14 +980,18 @@ const PXMAP={
  chatgpt:['............','..A..AA..A..','..AA.AA.AA..','..AAAAAAAA..','..ALAAAALA..','..AAAAAAAA..','..DDDDDDDD..','..AAAAAAAA..','...AAAAAA...','....AAAA....','....DDDD....','...AAAAAA...'],
  claude:['.....AA.....','.....AA.....','AAAAAAAAAAAA','.A...AA...A.','.A...AA...A.','A.A..AA..A.A','AAA..AA..AAA','LLL..AA..LLL','.....AA.....','.....AA.....','...AAAAAA...','..AAAAAAAA..'],
  gemini:['............','...AAAAAA...','..ALAAAALA..','.AAAAAAAAAA.','DDDDDDDDDDDD','.AAAAAAAAAA.','..AAAAAAAA..','...AAAAAA...','....AAAA....','.....AA.....','............','............'],
- naver:['............','.AAAAAAAAAA.','AAAAAAAAAAAA','AAAAAAAAAAAA','AALLALLALLAA','AALLALLALLAA','AAAAAAAAAAAA','.AAAAAAAAAA.','..AAA.......','..AA........','..A.........','............'],
+ naver:['............','............','.AAAAAAAAAA.','AAAAAAAAAAAA','AAAAAAAAAAAA','AALLALLALLAA','AALLALLALLAA','AAAAAAAAAAAA','AAAAAAAAAAAA','.AAAAAAAAAA.','............','............'],
  insider:['...KKKKKK...','..KKKKKKKK..','.KKssssssKK.','.KXXXsXXXK..','.KssssssssK.','.KsssMMsssK.','.KKssssssKK.','..KKKKKKKK..','..KKKGGKKK..','.KKKKKKKKKK.','.KKKKKKKKKK.','.KKKKKKKKKK.']
 };
 const PXSKIN={chatgpt:['#f1c27d','#2b1d14'],claude:['#f5d0a9','#6b4a2b'],gemini:['#e0ac69','#e0b23a'],naver:['#c68642','#2b1d14'],insider:['#d9a066','#1f1830']};
 /* 브랜드 자리 그림: 업종별 오리지널 픽셀 그림, 브랜드마다 색만 다름 (실제 로고 아님) */
-const BRPX={"ramen": ["..L...L...L.", "...L...L....", "..L...L...L.", "............", "YYYYYYYYYYYY", "DBBBBBBBBBBD", ".BBBBBBBBBB.", ".BBLLBBBBBB.", "..BBBBBBBB..", "...BBBBBB...", "....DDDD....", "............"], "coffee": ["...L..L.....", "....L..L....", "...L..L.....", ".DDDDDDDD...", ".BBBBBBBBDD.", ".BBBBBBBB..D", ".BLBBBBBB..D", ".BLBBBBBBDD.", ".BBBBBBBB...", "..BBBBBB....", "DDDDDDDDDD..", "............"], "dining": ["............", "...BBBBBB...", "..BBLBBLBB..", ".BBBBBBBBBB.", ".GGGGGGGGGG.", ".YYYYYYYYYY.", ".DDDDDDDDDD.", ".DDDDDDDDDD.", ".BBBBBBBBBB.", "..BBBBBBBB..", "............", "............"], "shoes": ["............", "............", ".BBBB.......", ".BLLB.......", ".BBBBB......", ".BBLBBBB....", ".BBBLBBBBB..", ".BBBBBBBBBBB", ".BBBBBBBBBBB", "WWWWWWWWWWWW", "DDDDDDDDDDDD", "............"], "snacks": ["..DDDDDDDD..", "..BBBBBBBB..", ".BBBBBBBBBB.", ".BBLLLLLLBB.", ".BBLYYYYLBB.", ".BBLYYYYLBB.", ".BBLLLLLLBB.", ".BBBBBBBBBB.", ".BBBBBBBBBB.", "..BBBBBBBB..", "..DDDDDDDD..", "............"]};
+const BRPX={"ramen": ["..L...L...L.", "...L...L....", "..L...L...L.", "............", "YYYYYYYYYYYY", "DBBBBBBBBBBD", ".BBBBBBBBBB.", ".BBLLBBBBBB.", "..BBBBBBBB..", "...BBBBBB...", "....DDDD....", "............"], "coffee": ["...L..L.....", "....L..L....", "...L..L.....", ".DDDDDDDD...", ".BBBBBBBBDD.", ".BBBBBBBB..D", ".BLBBBBBB..D", ".BLBBBBBBDD.", ".BBBBBBBB...", "..BBBBBB....", "DDDDDDDDDD..", "............"], "dining": ["............", "...BBBBBB...", "..BBLBBLBB..", ".BBBBBBBBBB.", ".GGGGGGGGGG.", ".YYYYYYYYYY.", ".DDDDDDDDDD.", ".DDDDDDDDDD.", ".BBBBBBBBBB.", "..BBBBBBBB..", "............", "............"], "shoes": ["............", "............", "............", "..BBB.......", ".BBLBB......", ".BBBLBL.....", ".BBBBLBLB...", ".BBBBBBBBBB.", "BBLLLLBBBBBB", "WWWWWWWWWWWW", "DDDDDDDDDDDD", "............"], "snacks": ["..DDDDDDDD..", "..BBBBBBBB..", ".BBBBBBBBBB.", ".BBLLLLLLBB.", ".BBLYYYYLBB.", ".BBLYYYYLBB.", ".BBLLLLLLBB.", ".BBBBBBBBBB.", ".BBBBBBBBBB.", "..BBBBBBBB..", "..DDDDDDDD..", "............"]};
+const BRC={shin:'#e2231a',buldak:'#1e1e1e',carbo:'#f19cb7',teumsae:'#e8501e',cupnoodle:'#f5a623',sbux:'#00704a',momos:'#d9c6a5',terarosa:'#7a2a1e',bluebottle:'#2f8fd8',mega:'#ffd200',momstouch:'#e60012',burgerking:'#ff8732',yupdduk:'#b5121b',bbq:'#e4002b',bhc:'#f04e23',salady:'#5cb531',nike:'#f36f21',nb:'#9a9da0',asics:'#1d3f8f',hoka:'#00a3e0',adidas:'#111111',skechers:'#0057b8',vintz:'#5b2a86',saeukkang:'#e60012',pocachip:'#2a6fd6',chocoheim:'#6b3e26',honeybutter:'#f2c94c',protein:'#e9e4d8',shinred:'#8b0f14',fritz:'#2b4c7e'};
+/* 외식 브랜드별 그림: 떡볶이·치킨·샐러드 (버거 브랜드는 업종 기본 그림) */
+const PXCHK=['............','......BBBB..','.....BBBBBB.','....BBBLBBBB','....BBBBLBBB','....BBBBBBBB','.....BBBBBB.','....LLBBBB..','...LL.......','.LLL........','LLLL........','.LL.........'];
+const BRPXB={yupdduk:['............','..LLLLL.....','..LLLLL.....','....LLLLLL..','BBBBLLLLLLBB','DBBBBBBBBBBD','.BBBBBBBBBB.','.BBBBBBBBBB.','..BBBBBBBB..','...BBBBBB...','....DDDD....','............'],bbq:PXCHK,bhc:PXCHK,salady:['............','....G..G....','..GBGGBGG...','.BGGYBGGBG..','GBGBGGYGBGBG','WWWWWWWWWWWW','.WWWWWWWWWW.','.WWWWWWWWWW.','..WWWWWWWW..','...WWWWWW...','....DDDD....','............']};
 const BRCOL=['#e8453c','#f0a030','#f2d24b','#5cc46b','#3fb8c9','#5b7cf0','#9b6bf0','#e86fb0','#c98a4b','#8fd14f'];
-function brandPx(id){const sec=D.secOf[id],m=BRPX[sec];if(!m)return '';let hsh=0;for(const ch of id)hsh=(hsh*31+ch.charCodeAt(0))>>>0;const pal={B:BRCOL[hsh%BRCOL.length],D:'#1a1426',L:'#f6ecd2',W:'#f6ecd2',Y:'#f2d24b',G:'#5cc46b'};let r='';m.forEach((row,y)=>{let x=0;while(x<12){const c=row[x];let n=1;while(x+n<12&&row[x+n]===c)n++;if(pal[c])r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[c]}"/>`;x+=n}});return `<svg width="100%" height="100%" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+function brandPx(id){const sec=D.secOf[id],m=BRPXB[id]||BRPX[sec];if(!m)return '';let hsh=0;for(const ch of id)hsh=(hsh*31+ch.charCodeAt(0))>>>0;const pal={B:BRC[id]||BRCOL[hsh%BRCOL.length],D:'#1a1426',L:'#f6ecd2',W:'#f6ecd2',Y:'#f2d24b',G:'#5cc46b'};let r='';m.forEach((row,y)=>{let x=0;while(x<12){const c=row[x];let n=1;while(x+n<12&&row[x+n]===c)n++;if(pal[c])r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[c]}"/>`;x+=n}});return `<svg width="100%" height="100%" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 function pxAvatar(id,accent,size){
  const m=PXMAP[id];if(!m)return '';const [skin,hair]=PXSKIN[id];
  const pal={s:skin,H:hair,E:'#1a1426',M:'#8a3b2e',C:'#2c2f4a',W:'#f6ecd2',T:accent,G:id==='insider'?'#ffc844':'#1a1426',P:accent,K:'#1f1830',X:'#000',A:accent,D:'#1a1426',L:'#f6ecd2'};
@@ -1112,7 +1138,7 @@ function viewTrade(){
  const news=D.news[w].filter(n=>n.day<=S.day);
  const nc={};news.forEach(n=>nc[n.sec]=(nc[n.sec]||0)+1);
  const ais=AIS.map(a=>{
-  const key=`${w}:${S.sec}:${a.id}`,got=S.rep[key],acc=avgAcc(S.sec,a.id,w);
+  const key=`${w}:${S.sec}:${a.id}`,got=S.rep[key];let accN=0,accT=0;for(let k=0;k<w;k++)if(S.rep[`${k}:${S.sec}:${a.id}`]){accT+=D.acc[k][S.sec][a.id];accN++}const acc=accN?accT/accN:null;
   let body;
   if(got){
    const pr=D.pred[w][S.sec][a.id];
@@ -1128,7 +1154,7 @@ function viewTrade(){
    <div class="ab">${got?`<div>${body}</div>${szIdle}`:`<div><p class="ds">${a.desc}</p>${body}</div>${szRep}`}</div></div>`}).join('');
  const dw=doneWeeks();
  const tip=S.tip&&S.tip.w===w?S.tip:null;
- const ins=`<section class="ins${newBuy==='tip'?' fresh':''}"><div class="ah">${hood()}<div><b>인사이더</b> <em>암시장 정보상</em><small>적중률 <span class="n acc">100%</span></small></div></div>${tip?`<p class="say">"${D.sectors.find(s=>s.id===tip.sec).name} 업종, ${D.nameOf[tip.id]}. 다음 발표 점수는 <b class=\"n\">${tip.v.toFixed(1)}점</b>이야. 지금은 ${D.T[tip.id][w].toFixed(1)}점이고."</p>`:`<p>업종 하나를 고르면 그 업종에서 이번 주 가장 크게 움직일 종목과 다음 점수를 정확히 알려 줍니다.</p><button class="dark" data-a="tip" ${S.cash<tipCost()?'disabled':''}>내부 정보 사기 ${won(tipCost())}</button>`}</section>`;
+ const ins=`<section class="ins${newBuy==='tip'?' fresh':''}"><div class="ah">${hood()}<div><b>인사이더</b> <em>암시장 정보상</em><small>적중률 <span class="n acc">100%</span></small></div></div>${tip?`<p class="say">"${D.sectors.find(s=>s.id===tip.sec).name} 업종, ${D.nameOf[tip.id]}. 일요일 발표 때 ${(()=>{const cur=D.T[tip.id][w],r=tip.v/cur;return r>=1.5?`<b class="n up">약 ${r.toFixed(1)}배로 상승</b>`:r>=1?`<b class="n up">${Math.round((r-1)*100)}% 상승</b>`:`<b class="n dn">${Math.round((1-r)*100)}% 하락</b>`})()} 예정이야. GenRank 점수 지금 <span class="n">${D.T[tip.id][w].toFixed(1)}점</span>, 발표 땐 <span class="n ${tip.v>=D.T[tip.id][w]?'up':'dn'}">${tip.v.toFixed(1)}점</span>."</p>`:`<p>업종 하나를 고르면 그 업종에서 이번 주 가장 크게 움직일 종목과 다음 점수를 정확히 알려 줍니다.</p><button class="dark" data-a="tip" ${S.cash<tipCost()?'disabled':''}>내부 정보 사기 ${won(tipCost())}</button>`}</section>`;
  const score=`<div class="sc scroll"><table><thead><tr><th>업종</th>${AIS.map(a=>`<th>${a.name}</th>`).join('')}</tr></thead><tbody>${D.sectors.map(s=>`<tr><td>${s.name}</td>${AIS.map(a=>{const v=avgAcc(s.id,a.id,dw);return `<td class="n" style="--h:${v==null?0:v}">${v==null?'–':Math.round(v*100)+'%'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
  return `<section class="stats">
   ${stat('총자산',won(tot),pct(ret),tone(ret))}
