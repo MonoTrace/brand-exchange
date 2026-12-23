@@ -6,7 +6,7 @@ AI 서비스들이 매주 어떤 브랜드를 추천하는지 집계한 GenRank 
 플레이어는 다음 일요일 발표에서 점수가 오를 브랜드를 미리 사 두고, 8주 시즌 동안 자산을 불립니다.
 
 - 플레이: https://brand-exchange.netlify.app
-- 데모 영상: (링크 예정)
+- 데모 영상: https://youtu.be/75uvQQYAtCs
 - 데이터 출처: [GenRank.com](https://www.genrank.com/ko-kr) (게임 화면에도 "출처: GenRank.com"을 표시합니다)
 
 ## 게임 방법
