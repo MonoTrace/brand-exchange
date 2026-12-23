@@ -256,6 +256,7 @@ html.pixel .rv .lg{border-width:2px}
 .best li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .best .ghost{width:auto}
 .res .cta .ghost{width:auto}
+.res .cta{align-items:stretch}.res .cta .ghost.big{font-size:18px;padding:14px 28px}html:not(.floor) .res .cta .ghost.big{padding:12px 24px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--sky);color:#0a2540;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s,transform .45s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:20}
 /* motion */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
@@ -645,7 +646,9 @@ html #curtain.sunmode .cw>b{color:#e8352b}
 #curtain.sunmode{align-items:safe center;overflow-x:hidden}
 #curtain .cw.sunr{width:min(100%,1440px)}
 #curtain .rvin .sheet{max-width:none}
-@media(min-width:1200px){.rvs{grid-template-columns:repeat(5,minmax(0,1fr))}.sheet{max-width:1440px}.rv li{grid-template-columns:24px minmax(min-content,1fr) auto 28px auto;gap:5px}.rv .rk{width:24px;height:24px;font-size:12px}}
+@media(min-width:1200px){.sheet{max-width:1440px}}
+@media(min-width:1000px) and (max-width:1399px){.rvs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){.rvs{grid-template-columns:repeat(5,minmax(0,1fr))}.rv li{font-size:13px;gap:5px;grid-template-columns:24px minmax(0,1fr) auto 2.2em 4.7em}.rv .rk{width:24px;height:24px;font-size:12px}.rv h3{font-size:17px}}
 @keyframes slout{to{opacity:0;transform:translateX(-60%)}}
 @keyframes slin{from{opacity:0;transform:translateX(60%)}to{opacity:1;transform:none}}
 #curtain .cw.sout{animation:slout .38s var(--ease) both}
@@ -744,6 +747,29 @@ html.pixel .an .rep em.dn{background:var(--sky);color:#1a1426}
  .nm b{white-space:nowrap}
  .nm small{white-space:normal}
 }
+/* 일요일 발표 카드: 폭이 좁아도 점수·보유 표시·GenRank 링크가 안 깨지게 */
+.rv{position:relative}
+.rv h3{flex-wrap:nowrap}
+.rv h3 .rvt{min-width:0}
+.rv h3 .grl{flex:none}
+.rv h3 .nb{position:absolute;top:-11px;right:12px;margin:0;z-index:1;white-space:nowrap;box-shadow:2px 2px 0 #1a1426}
+@media(max-width:1399px){.rv li{grid-template-columns:26px minmax(0,1fr) auto 2.2em 4.7em}}
+.rv li>b.rvb{white-space:normal;min-width:0}
+.rv .rvb .lg{flex:none}
+.rv .rvn{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
+.rv .rvn .mine{display:inline-block;white-space:nowrap;margin-left:2px;vertical-align:1px}
+.rv .mv{white-space:nowrap}
+/* 거래 줄: 태블릿 폭(601~820px)에서도 휴대폰처럼 두 줄로 */
+@media(max-width:820px){
+ .row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+ .row>.nm{grid-column:1/-1;grid-row:1}
+ .row>.px{grid-column:2;grid-row:2;align-self:center;text-align:right}
+ .row>.hd{grid-column:1;grid-row:2;align-self:center}
+ .row>.bt{grid-column:1/-1;grid-row:3;justify-content:flex-end}
+ .bt .pvw{display:none}
+}
+/* 요일 정산표: 긴 종목 이름은 띄어쓰기에서 줄바꿈 (옆 칸 침범 방지) */
+#curtain .cs>div>span:first-child>b{white-space:normal}
 </style>
 </head>
 <body>
@@ -1045,7 +1071,7 @@ function daySummary(prev,sun){
  const sg=v=>(v>=0?'+':'')+Math.round(v).toLocaleString('ko-KR')+'원';
  const rows=ids.map((id,k)=>{const h=S.hold[id],p0=prev[id],p1=price(id),d=(p1-p0)*h.q,t=(p1-h.avg)*h.q,c=p1/p0-1;sum+=d;
   return `<div style="--i:${1+k*4.5}"><span><b>${D.nameOf[id]}</b> ${h.q}주</span><span class="n"><span class="p0">${p0.toLocaleString('ko-KR')} → </span><b data-f="p" data-r0="${p0}" data-r1="${p1}">${p0.toLocaleString('ko-KR')}</b> <span class="${tone(c)}" data-f="c" data-r0="0" data-r1="${c}">${pct(0)}</span></span><span class="n ${tone(d)}"><b data-f="s" data-r0="0" data-r1="${d}">${sg(0)}</b></span><span class="n ${tone(t)}" data-f="s" data-r0="${t-d}" data-r1="${t}">${sg(t-d)}</span></div>`}).join('');
- return `<div class="cs"><div class="cs-h" style="--i:0"><span>보유 종목</span><span><span class="p0">${sun?'금 → 일 발표':DAYS[S.day-1]+' → '+DAYS[S.day]} </span><span class="p1h">${sun?'발표 ':DAYS[S.day]+'요일 '}</span>주가</span><span>하루 손익</span><span>누적 평가손익</span></div>${rows}<div class="cs-t" style="--i:${1+ids.length*4.5}"><span>${sun?'발표로 달라진 내 손익':DAYS[S.day-1]+'요일 대비 내 손익'}</span><b class="n ${tone(sum)}" data-f="s" data-r0="0" data-r1="${sum}">${sg(0)}</b></div></div>`;
+ return `<div class="cs"><div class="cs-h" style="--i:0"><span>보유 종목</span><span>${sun?'금 → 일':DAYS[S.day-1]+' → '+DAYS[S.day]}</span><span>하루 손익</span><span>누적 평가손익</span></div>${rows}<div class="cs-t" style="--i:${1+ids.length*4.5}"><span>${sun?'발표로 달라진 내 손익':DAYS[S.day-1]+'요일 대비 내 손익'}</span><b class="n ${tone(sum)}" data-f="s" data-r0="0" data-r1="${sum}">${sg(0)}</b></div></div>`;
 }
 function dayWipe(done,prev,nw,sun){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;wiping=true;curtain.style.setProperty('--bh',(bar.hidden?0:bar.offsetHeight)+'px');curtain.innerHTML=`<div class="cw${sun?' sun':''}"><b>${sun?'이번 주 정산':DAYS[S.day]+'요일 장'}</b><small>${S.week+1}주차 / ${NW}주</small>${nw?'':daySummary(prev||{},sun)}${sun?`<button class="go big" data-a="${S.week+1>=NW?'finish':'nextweek'}" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${S.week+1>=NW?'시즌 결과 보기':(S.week+2)+'주차 거래 시작'} →</button>`:`<button class="go big" data-a="resume" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${DAYS[S.day]}요일 거래 시작 →</button>`}</div><span class="wk" role="img" aria-label="${NW}주 중 ${S.week+1}주차" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${Array.from({length:NW},(_,k)=>`<i class="${k<S.week?'d':k===S.week?'c':''}${nw&&k===S.week?' mv':''}${nw&&k===S.week-1?' was':''}"></i>`).join('')}</span>`;rollRows(rm);curtain.removeAttribute('aria-hidden');curtain.classList.remove('on','down','skip');curtain.classList.toggle('sunmode',!!sun);{const n=Object.keys(prev||{}).length,bi=n?n*4.5+7:2;curtain.dataset.end=Date.now()+(rm?0:(.8+bi*.2+.55)*1000)}curtain.offsetWidth;curtain.classList.add('up');setTimeout(()=>{done();const b=curtain.querySelector('button');if(b)b.focus({preventScroll:true})},rm?0:550)}
 function sunRise(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;wiping=true;curtain.style.setProperty('--bh',(bar.hidden?0:bar.offsetHeight)+'px');curtain.innerHTML=`<div class="cw sunr"><div class="rvin" style="--i:0">${viewReveal()}</div></div>`;curtain.removeAttribute('aria-hidden');curtain.classList.remove('on','down','skip');curtain.classList.add('sunmode');curtain._end=null;curtain.dataset.end=Date.now()+(rm?0:1400);curtain.offsetWidth;curtain.classList.add('up');curtain.scrollTop=0;setTimeout(()=>{render();const b=curtain.querySelector('[data-a=sunsum]');if(b)b.focus({preventScroll:true})},rm?0:550)}
@@ -1080,7 +1106,7 @@ const doneWeeks=()=>S.phase==='reveal'?S.week+1:S.phase==='end'?NW:S.week;
 /* ---------- 화면 ---------- */
 function render(){
  document.body.dataset.phase=S.phase;
- $('#home').hidden=S.phase==='intro';
+ $('#home').hidden=S.phase==='intro'||S.phase==='end';
  renderTape();
  app.innerHTML=S.phase==='intro'?viewIntro():S.phase==='end'?viewEnd():viewTrade();
  renderBar();
@@ -1217,14 +1243,13 @@ function viewReveal(){
  const w=S.week,L=S.last;
  const secs=D.sectors.map(s=>{
   const ids=s.ids.slice().sort((a,b)=>D.RK[a][w+1]-D.RK[b][w+1]);
-  return `<div class="rv"><h3><span class="rvt"><span class="ic">${icon(s.id)}</span>${s.name}</span>${D.hotSec[w].includes(s.id)?' <span class="nb">이번 주 격변</span>':''}${grC(s.id)}</h3><ol>${ids.map(id=>{const ch=D.RK[id][w]-D.RK[id][w+1],c=D.T[id][w+1]/D.T[id][w]-1,h=S.hold[id];return `<li><span class="rk n">${D.RK[id][w+1]}</span><b class="rvb"><span class="lg px" aria-hidden="true">${brandPx(id)}</span>${D.nameOf[id]}</b>${grE(id,'↗')}${h?'<i class="mine">보유</i>':''}<span class="n mv ${tone(ch)}">${ch?arrow(ch)+Math.abs(ch):'–'}</span><span class="n gs ${tone(c)}" >${D.T[id][w+1].toFixed(1)}점 <small>${pct(c)}</small>${GTIP}</span></li>`}).join('')}</ol>
+  return `<div class="rv"><h3><span class="rvt"><span class="ic">${icon(s.id)}</span>${s.name}</span>${D.hotSec[w].includes(s.id)?' <span class="nb">이번 주 격변</span>':''}${grC(s.id)}</h3><ol>${ids.map(id=>{const ch=D.RK[id][w]-D.RK[id][w+1],c=D.T[id][w+1]/D.T[id][w]-1,h=S.hold[id];return `<li><span class="rk n">${D.RK[id][w+1]}</span><b class="rvb"><span class="lg px" aria-hidden="true">${brandPx(id)}</span><span class="rvn">${D.nameOf[id]}${h?' <i class="mine">보유</i>':''}</span></b>${grE(id,'↗')}<span class="n mv ${tone(ch)}">${ch?arrow(ch)+Math.abs(ch):'–'}</span><span class="n gs ${tone(c)}" >${D.T[id][w+1].toFixed(1)}점 <small>${pct(c)}</small>${GTIP}</span></li>`}).join('')}</ol>
   <p class="hits">${AIS.filter(a=>S.rep[`${w}:${s.id}:${a.id}`]).map(a=>`${a.name} 적중 ${Math.round(D.acc[w][s.id][a.id]*100)}%`).join(' · ')||'산 리포트 없음'}</p></div>`}).join('');
  const dv=L.after-L.before;
  const last=w+1>=NW;
  return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rvh">
   <h2 id="rvh">일요일 발표 결과</h2>
   <p class="lead">일요일에 이번 주 실제 GenRank 점수가 발표되어, 모든 주가가 그 점수에 맞춰 조정됐습니다.</p>
-  ${L.tip?`<p class="insr">인사이더가 말한 대로 ${D.nameOf[L.tip.id]} 점수는 ${D.T[L.tip.id][w+1].toFixed(1)}점이었습니다. 정보값 ${won(L.tip.paid)}을 뽑았는지 위 자산 변화로 확인해 보십시오.</p>`:''}
   <div class="rvs">${secs}</div>
  </div><div class="rv-out"><button class="go big" data-a="sunsum">내 손익 보기 →</button></div>`;
 }
@@ -1241,7 +1266,7 @@ function viewEnd(){
    <p>정보 사는 데 <b class="n">${won(S.spent)}</b> 썼고${S.tips?`(인사이더 ${S.tips}번 포함)`:''}, ${S.trades}번 거래했습니다.${fav?` 가장 많이 리포트를 산 애널리스트는 ${aiById[fav[0]].name}입니다.`:''}</p>
    <h2>업종별로 가장 잘 맞힌 애널리스트</h2>
    <ul class="best">${best}</ul>
-   <div class="cta"><button class="go big" data-a="again">같은 시즌 다시 하기</button><button class="ghost" data-a="newseason">기사·리포트 새로 섞기</button></div>
+   <div class="cta"><button class="ghost big" data-a="home">처음 화면</button><button class="go big" data-a="newseason">다시 하기</button></div>
   </div>
  </section><p class="sample">순위·점수 출처: GenRank.com. 기사와 리포트는 게임용으로 지어낸 것입니다.</p>`;
 }
@@ -1249,7 +1274,7 @@ function viewEnd(){
 /* ---------- 동작 ---------- */
 const act={
  start(){S.phase='trade';render();scrollTo(0,0)},
- home(){curtainDown();if(S.phase==='trade')S.phase='intro';else S=fresh(S.seed);render();scrollTo(0,0)},
+ home(){curtainDown();if(S.phase==='trade')S.phase='intro';else if(S.phase==='end'){const seed=Math.floor(Math.random()*1e9)+1;S=fresh(seed);D=buildSeason(seed)}else S=fresh(S.seed);render();scrollTo(0,0)},
  sec(v){if(v!==S.sec)rowsIn=true;S.sec=v;render()},
  qty(v){S.qty=+v;render()},
  chart(v){S.opens=S.opens||{};if(S.opens[v])delete S.opens[v];else{S.opens[v]=1;justOpened=v}render()},
