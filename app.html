@@ -584,6 +584,10 @@ html.pixel #bar.fri .go{background:#e8352b;color:#fff}
 header{position:relative}
 #home{position:absolute;right:max(16px,calc(50% - 620px));top:50%;margin-top:-20px;height:40px;min-height:40px;font-size:13px;font-weight:700;border:1.5px solid var(--mute);color:var(--mute);border-radius:6px;padding:0 12px;white-space:nowrap}
 @media(hover:hover){#home:hover{color:var(--ink);border-color:var(--ink)}}
+#snd{margin-left:12px;flex:none;height:34px;min-height:34px;font-size:12px;font-weight:700;border:1.5px solid var(--mute);color:var(--mute);border-radius:6px;padding:0 10px;white-space:nowrap}
+#snd[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+html.floor #snd{border-radius:0;border-color:var(--line)}
+html.pixel #snd{border-radius:0;border:3px solid #1a1426;box-shadow:3px 3px 0 #1a1426;background:var(--bg3);color:var(--ink);font-family:Galmuri11,"Noto Sans KR",sans-serif}
 html.floor #home{border-radius:0;border-color:var(--line)}
 html.pixel #home{border-radius:0;border:3px solid #1a1426;box-shadow:3px 3px 0 #1a1426;background:var(--bg3);color:var(--ink);font-family:Galmuri11,"Noto Sans KR",sans-serif}
 @media(max-width:600px){header{justify-content:flex-start}}
@@ -773,7 +777,7 @@ html.pixel .an .rep em.dn{background:var(--sky);color:#1a1426}
 </style>
 </head>
 <body>
-<header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff5c8a"/><path d="M6 24 L13 16 L18 20 L28 9" stroke="#0a2540" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>브랜드 증권거래소</b></div><button id="home" data-a="home" hidden>처음 화면으로</button></header>
+<header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff5c8a"/><path d="M6 24 L13 16 L18 20 L28 9" stroke="#0a2540" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>브랜드 증권거래소</b></div><button id="snd" type="button" aria-pressed="true" title="효과음 켜기·끄기">소리 켬</button><button id="home" data-a="home" hidden>처음 화면으로</button></header>
 <div id="tape" aria-hidden="true"></div>
 <main id="app"><p>게임을 불러오는 중입니다.</p></main>
 <template id="api-note"><pre>// 게임이 기대하는 에디션 한 주치 (샘플 구조)
@@ -1078,15 +1082,15 @@ function sunRise(){const rm=matchMedia('(prefers-reduced-motion: reduce)').match
 function rollRows(rm){
  const fmt={p:v=>Math.round(v).toLocaleString('ko-KR'),s:v=>(v>=0?'+':'')+Math.round(v).toLocaleString('ko-KR')+'원',c:v=>pct(v)};
  const end=els=>els.forEach(el=>el.textContent=fmt[el.dataset.f](+el.dataset.r1));
- curtain._end=()=>end([...curtain.querySelectorAll('[data-f]')]);
+ curtain._end=()=>{try{SFX.stopRoll()}catch(e){}end([...curtain.querySelectorAll('[data-f]')])};
  [...curtain.querySelectorAll('.cs>div:not(.cs-h)')].forEach((g,k)=>{
   const els=[...g.querySelectorAll('[data-f]')];
   if(rm)return end(els);
-  setTimeout(()=>{if(!g.isConnected||curtain.classList.contains('skip'))return end(els);const t0=performance.now(),f=t=>{if(!g.isConnected||curtain.classList.contains('skip'))return end(els);const e=Math.min(1,(t-t0)/700),q=1-Math.pow(1-e,3);if(e<1){els.forEach(el=>{const a=+el.dataset.r0,b=+el.dataset.r1;el.textContent=fmt[el.dataset.f](a+(b-a)*q)});requestAnimationFrame(f)}else{end(els);els.forEach(el=>el.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.34,1.56,.64,1)'}))}};requestAnimationFrame(f)},(1.15+k*.9)*1000);
+  setTimeout(()=>{if(!g.isConnected||curtain.classList.contains('skip'))return end(els);try{SFX.roll(700)}catch(e){}const t0=performance.now(),f=t=>{if(!g.isConnected||curtain.classList.contains('skip'))return end(els);const e=Math.min(1,(t-t0)/700),q=1-Math.pow(1-e,3);if(e<1){els.forEach(el=>{const a=+el.dataset.r0,b=+el.dataset.r1;el.textContent=fmt[el.dataset.f](a+(b-a)*q)});requestAnimationFrame(f)}else{end(els);els.forEach(el=>el.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.34,1.56,.64,1)'}))}};requestAnimationFrame(f)},(1.15+k*.9)*1000);
  });
 }
 function curtainDown(){if(!curtain.classList.contains('up'))return;curtain.classList.remove('keep');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;curtain.classList.remove('up');curtain.classList.add('down');curtain.setAttribute('aria-hidden','true');setTimeout(()=>{curtain.classList.remove('down');wiping=false},rm?0:500)}
-function countUp(el,from,to){const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('ko-KR')+'원';if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function countUp(el,from,to){try{SFX.roll(650)}catch(e){}const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('ko-KR')+'원';if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function motion(){
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const key=S.phase+':'+S.week,dk=key+':'+S.day;
@@ -1290,6 +1294,50 @@ const act={
  again(){S=fresh(S.seed);S.phase='trade';render();scrollTo(0,0)},
  newseason(){const seed=Math.floor(Math.random()*1e9)+1;S=fresh(seed);D=buildSeason(seed);S.phase='trade';render();scrollTo(0,0)}
 };
+/* ===== 효과음: 음원 파일 없이 Web Audio로 만든 짧은 픽셀 게임풍 소리. 첫 클릭부터 재생, 헤더 버튼으로 끄고 켬(선택 기억) ===== */
+const SFX=(()=>{let ctx=null,out=null,on=true;try{on=localStorage.getItem('brand-ex-sound')!=='0'}catch(e){}
+ const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ctx=new C();out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination)}catch(e){ctx=null;return null}}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx};
+ const tone=(f,t,d,type='square',v=.05,f2)=>{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.005);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(out);o.start(s);o.stop(s+d+.03)};
+ const noise=(t,d,v=.03,hp=1200)=>{const c=ac();if(!c)return;const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const src=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(),s=c.currentTime+t;src.buffer=b;fl.type='highpass';fl.frequency.value=hp;g.gain.value=v;src.connect(fl);fl.connect(g);g.connect(out);src.start(s)};
+ const P={
+  click:()=>tone(1200,0,.025,'square',.018),
+  tab:()=>tone(660,0,.04,'square',.025),
+  buy:()=>{tone(523,0,.06);tone(784,.055,.09)},
+  sell:()=>{tone(784,0,.06);tone(523,.055,.09)},
+  rep:()=>{noise(0,.07,.03,2500);tone(988,.05,.09,'triangle',.06)},
+  tip:()=>{tone(196,0,.2,'sawtooth',.025,147);tone(294,.13,.22,'triangle',.045,220)},
+  day:()=>{noise(0,.16,.025,700);tone(440,.11,.06,'square',.03)},
+  up:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.12)),
+  down:()=>[523,440,349,262].forEach((f,i)=>tone(f,i*.11,.15,'triangle',.07)),
+  flat:()=>{tone(523,0,.09);tone(523,.12,.09)},
+  settle:()=>{tone(1319,0,.06,'square',.03);tone(1568,.07,.12,'square',.03)},
+  week:()=>{tone(587,0,.05,'square',.03);tone(880,.05,.07,'square',.03)},
+  start:()=>[392,523,659].forEach((f,i)=>tone(f,i*.07,.09)),
+  gradeHi:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.1,.14)),
+  gradeLo:()=>[392,330,262].forEach((f,i)=>tone(f,i*.14,.18,'triangle',.07)),
+  err:()=>tone(150,0,.12,'square',.04,110)
+ };
+ // 숫자가 굴러가는 동안 '뜨르르륵' 틱 소리: 여러 숫자가 함께 굴러도 틱 한 줄로 묶고, 가장 늦게 멈추는 숫자에 맞춰 멈춤
+ let rollUntil=0,rollT=null;
+ const roll=ms=>{if(!on)return;rollUntil=Math.max(rollUntil,performance.now()+ms);if(rollT)return;const tick=()=>{if(!on||performance.now()>=rollUntil){clearInterval(rollT);rollT=null;return}tone(1700+Math.random()*500,0,.012,'square',.014)};tick();rollT=setInterval(tick,42)};
+ return{roll,stopRoll(){rollUntil=0},play(k){if(!on)return;try{P[k]&&P[k]()}catch(e){}},get on(){return on},set(v){on=!!v;try{localStorage.setItem('brand-ex-sound',on?'1':'0')}catch(e){}}};
+})();
+{const o={...act};const W=(k,f)=>{const g=o[k];if(!g)return;act[k]=function(v){const p={tr:S.trades,sp:S.spent,day:S.day,ph:S.phase,wk:S.week,sec:S.sec};const r=g.apply(this,arguments);try{f(p,v)}catch(e){}return r}};
+ W('buy',p=>SFX.play(S.trades>p.tr?'buy':'err'));
+ W('sell',p=>{if(S.trades>p.tr)SFX.play('sell')});
+ W('rep',p=>SFX.play(S.spent>p.sp?'rep':'err'));
+ W('tip',p=>{if(S.spent>p.sp)SFX.play('tip');else if(!(S.tip&&S.tip.w===S.week))SFX.play('err')});
+ W('next',p=>{if(S.phase==='reveal'&&p.ph!=='reveal'){const L=S.last;SFX.play(!L||Math.abs(L.after-L.before)<1?'flat':L.after>L.before?'up':'down')}else if(S.day!==p.day)SFX.play('day')});
+ W('sunsum',()=>SFX.play('settle'));
+ W('nextweek',p=>{if(S.week!==p.wk)SFX.play('week')});
+ W('finish',()=>{const g=(document.querySelector('.grade b')||{}).textContent;SFX.play(g==='S'||g==='A'?'gradeHi':'gradeLo')});
+ W('start',()=>SFX.play('start'));W('newseason',()=>SFX.play('start'));
+ W('sec',(p,v)=>{if(v!==p.sec)SFX.play('tab')});
+ // 그 밖의 버튼은 아주 짧은 클릭음 (주요 사건은 위에서 따로 소리 냄)
+ const SPECIAL=new Set(['buy','sell','rep','tip','next','sunsum','nextweek','finish','start','newseason','sec']);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[data-a],.rows .row:not(.th)');if(!b||b.disabled||b.id==='snd')return;if(b.dataset&&SPECIAL.has(b.dataset.a))return;SFX.play('click')},true);
+ const sb=document.getElementById('snd');if(sb){const ss=()=>{sb.setAttribute('aria-pressed',String(SFX.on));sb.textContent=SFX.on?'소리 켬':'소리 끔'};ss();sb.addEventListener('click',()=>{SFX.set(!SFX.on);ss();SFX.play('tab')})}
+}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#curtain')&&curtain.classList.contains('up')&&!curtain.classList.contains('skip')&&Date.now()<+curtain.dataset.end){curtain.classList.add('skip');if(curtain._end)curtain._end();return}let b=e.target.closest('[data-a]');if(!b&&!e.target.closest('.bt')){const r=e.target.closest('.rows .row:not(.th)');b=r&&r.querySelector('button.nm')}if(!b||b.disabled)return;const f=act[b.dataset.a];if(f)f(b.dataset.v)});
 function boot(data){S=data&&data.seed&&data.v===2?data:fresh(20260906);{const pm=location.pathname.match(/^\/s\/([a-z]+)/);if(pm&&SECTORS.some(s=>s.id===pm[1]))S.sec=pm[1];}D=buildSeason(S.seed);render();if(S.phase==='reveal')sunRise()}
 const hot=window.claude?.hot;
