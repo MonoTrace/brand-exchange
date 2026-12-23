@@ -99,7 +99,8 @@ function introHtml() {
 <div class="cta start-cta"><button class="go big" data-a="start">8주 시즌 시작하기</button></div>
 </div>
 <div class="duelw"><h2>AI 넷의 적중률 대결</h2><p>ChatGPT, Claude, Gemini, 네이버 클로바가 애널리스트로 나와 다음 일요일 GenRank 점수를 점칩니다. 넷은 성격이 다르고 업종마다 잘 맞히는 AI가 달라서, 누구 리포트(한 장 50,000원)를 살지 고르는 게 실력입니다. 시즌이 끝나면 업종별로 가장 잘 맞힌 AI가 공개됩니다.</p>
-<ul><li><b>ChatGPT · 대세파</b> 이미 잘나가는 1등 브랜드를 꾸준히 밉니다.</li><li><b>Claude · 신중파</b> 예측 폭이 작고 차분합니다.</li><li><b>Gemini · 발굴파</b> 신생 브랜드를 남보다 먼저 찾지만 헛발질도 합니다.</li><li><b>네이버 클로바 · 입소문파</b> 블로그 입소문에 빠르게 반응합니다.</li><li><b>인사이더 · 암시장 정보상</b> 다음 발표를 정확히 알려 주지만, 값이 내 총자산의 30%입니다.</li></ul></div></section>`;
+</div>
+<table class="aitab"><thead><tr><th>AI</th><th>성격</th><th>강한 업종</th><th>특징</th></tr></thead><tbody><tr style="--ac:#19c39c"><td class="ai-n"><span><b>ChatGPT</b></span></td><td><em>대세파</em></td><td class="ai-s">라면</td><td class="ds">이미 잘나가는 1등 브랜드를 꾸준히 밉니다. 신생 브랜드가 뜨는 건 늦게 알아챕니다.</td></tr><tr style="--ac:#e08a62"><td class="ai-n"><span><b>Claude</b></span></td><td><em>신중파</em></td><td class="ai-s">업종을 가리지 않음</td><td class="ds">예측 폭이 작고 차분합니다. 크게 틀리진 않지만 큰 변동은 절반만 따라갑니다.</td></tr><tr style="--ac:#6fa0ff"><td class="ai-n"><span><b>Gemini</b></span></td><td><em>발굴파</em></td><td class="ai-s">운동화</td><td class="ds">신생 브랜드를 남보다 먼저 찾습니다. 대신 엉뚱한 브랜드를 띄우는 헛발질도 합니다.</td></tr><tr style="--ac:#2fd36b"><td class="ai-n"><span><b>네이버 클로바</b></span></td><td><em>입소문파</em></td><td class="ai-s">커피·외식</td><td class="ds">블로그 입소문에 빠르게 반응합니다. 동네 장사 업종에서 특히 날카롭습니다.</td></tr><tr class="ai-ins" style="--ac:#ffc844"><td class="ai-n"><span><b>인사이더</b></span></td><td><em>암시장 정보상</em></td><td class="ai-s">전 업종</td><td class="ds">다음 발표를 정확히 귀띔합니다. 대신 값이 내 총자산의 30%라 부자도 아프게 냅니다.</td></tr></tbody></table></section>`;
 }
 function boardHtml(ser, sid) {
   if (!ser) return '';
