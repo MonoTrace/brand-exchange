@@ -255,6 +255,36 @@ html.pixel .rv .lg{border-width:2px}
 .best{list-style:none;padding:0;margin:8px 0 22px}
 .best li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .best .ghost{width:auto}
+.spoil{margin:18px 0}
+.spoil summary{cursor:pointer;font-weight:700;color:var(--sky)}
+.brand table{border-collapse:collapse;margin:10px 0}
+.brand td,.brand th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+#net{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:40;max-width:min(92vw,560px);background:var(--bg2);color:var(--ink);border:2px solid var(--line);padding:8px 14px;font-size:14px;line-height:1.5;text-align:center;box-shadow:3px 3px 0 #1a1426}
+#net[data-k=slow],#net[data-k=warn]{border-color:#ffc844}
+#net[hidden]{display:none}
+.duelw{text-align:center;max-width:760px;margin:0 auto}
+.duelw h2{margin:0 0 6px}
+.duelw p{color:var(--mute);margin:0;word-break:keep-all}
+#curtain .todo{margin:14px 0 4px;padding:10px 12px;border:2px solid var(--line);font-size:14px;line-height:1.55;text-align:left}
+#curtain .todo p{margin:2px 0}
+#curtain .todo b{margin-right:4px}
+.res .next{margin:0 0 16px;line-height:1.6}
+.res .next b{display:block}
+.res .cta.sh{margin-top:10px}
+.hero .start-cta{margin:28px 0 6px}
+.rec{text-align:center;font-size:15px;margin:10px 0 0}
+.res .rec{text-align:left}
+.snote{text-align:center;color:var(--mute);font-size:14px;margin:8px auto 0;max-width:52ch;word-break:keep-all}
+.res .snote{text-align:left;margin:0 0 18px}
+.snote.new b{color:var(--sky)}
+.howto{margin-top:18px}
+.howto summary{cursor:pointer;text-align:center;font-weight:700;color:var(--sky);list-style-position:inside}
+.fsub{color:var(--mute);font-size:13px;margin:4px 0 0}
+.finds{list-style:none;padding:0;margin:8px 0 22px}
+.finds li{padding:10px 0;border-top:1px solid var(--line);line-height:1.6}
+.finds li>b{display:block;margin-bottom:2px}
+.finds small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.finds a.grl{font-size:inherit;color:inherit;font-weight:700;white-space:normal}
 .res .cta .ghost{width:auto}
 .res .cta{align-items:stretch}.res .cta .ghost.big{font-size:18px;padding:14px 28px}html:not(.floor) .res .cta .ghost.big{padding:12px 24px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--sky);color:#0a2540;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s,transform .45s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:20}
@@ -587,13 +617,11 @@ header{position:relative}
 html.floor #home{border-radius:0;border-color:var(--line)}
 html.pixel #home{border-radius:0;border:3px solid #1a1426;box-shadow:3px 3px 0 #1a1426;background:var(--bg3);color:var(--ink);font-family:Galmuri11,"Noto Sans KR",sans-serif}
 @media(max-width:600px){header{justify-content:flex-start}}
-/* api note */
-.api{max-width:1240px;margin:24px auto 0;padding:0 16px}
-.api details{background:var(--bg2);border-radius:16px;padding:14px 18px}
-.api summary{cursor:pointer;font-weight:700;min-height:28px}
-.api p,.api li{color:var(--mute);font-size:15px}
-.api code{color:var(--sky);overflow-wrap:anywhere}
-.api pre{background:#04121f;border-radius:10px;padding:12px;font-size:13px;color:var(--ink)}
+/* ===== 휴대폰 대응 =====
+   900px 이하: 첫 화면·결과 화면 한 줄, 업종 탭 5개를 한 줄에
+   820px 이하: 종목 줄을 이름 / 현재가·보유 / 매수·매도 세 줄로
+   600px 이하: 자산 카드 2칸, 애널리스트 카드 한 칸, 정산표 칸 고정·금액 줄바꿈 없음
+   마우스가 없는 기기에서는 hover 효과를 쓰지 않습니다(@media(hover:hover)). */
 @media(max-width:900px){
  .intro,.end{grid-template-columns:minmax(0,1fr)}
  .intro .steps{grid-template-columns:minmax(0,1fr)}
@@ -775,21 +803,11 @@ html.pixel .an .rep em.dn{background:var(--sky);color:#1a1426}
 <body>
 <header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff5c8a"/><path d="M6 24 L13 16 L18 20 L28 9" stroke="#0a2540" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>브랜드 증권거래소</b></div><button id="home" data-a="home" hidden>처음 화면으로</button></header>
 <div id="tape" aria-hidden="true"></div>
-<main id="app"><p>게임을 불러오는 중입니다.</p></main>
-<template id="api-note"><pre>// 게임이 기대하는 에디션 한 주치 (샘플 구조)
-{ "edition": "2026-09-13",
-  "categories": [{ "id": "ramen", "name": "라면",
-    "rankings": [{ "brand_id": "shin", "brand_name": "신라면", "rank": 1,
-      "mention_rate": 40.1, "rank_change": 0,
-      "by_ai": { "chatgpt": 43.9, "claude": 39.8, "gemini": 36.2, "naver": 40.3 } }] }] }</pre>
-<ol>
-<li>Next.js 서버 라우트 <code>app/api/season/route.ts</code>에서만 GenRank API를 부르고, 키는 Vercel 환경 변수 <code>GENRANK_API_KEY</code>에 둡니다. 브라우저는 키를 보지 않습니다.</li>
-<li>라우트는 고른 다섯 카테고리의 최근 9개 에디션 순위(브랜드별 언급률, AI별 언급, 순위 변화)를 받아 위 모양으로 바꿔 돌려줍니다. 주 1회 갱신이라 <code>revalidate: 3600</code> 정도로 캐시하면 호출이 거의 없습니다.</li>
-<li>캠페인 모드는 지난 8주 에디션을 그대로 재생하고, 라이브 모드는 이번 주 일요일 측정 전에 예측을 저장해 뒀다가 발표 뒤 채점합니다.</li>
-<li>애널리스트 성격은 <code>by_ai</code>에서 AI별로 1위 브랜드 쏠림, 신생 브랜드 비중을 계산해 정하면 지어낸 설정이 아니라 데이터에서 나온 성격이 됩니다.</li>
-</ol></template>
+<main id="app"></main>
+<noscript><p class="sample">이 게임은 자바스크립트를 켜야 플레이할 수 있습니다. 순위·점수 출처: GenRank.com</p></noscript>
 <nav id="bar" hidden></nav>
 <div id="modal" hidden></div>
+<div id="net" role="status" aria-live="polite" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="curtain" aria-hidden="true"></div>
 <script>
@@ -828,45 +846,6 @@ const r1=x=>Math.round(x*10)/10;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const dirOf=(a,b)=>{const c=(b-a)/a;return c>.03?1:c<-.03?-1:0};
 
-/* 샘플 '에디션'을 API 응답 모양으로 만들어요: editions[w] = {edition, categories:[{id,name,rankings:[{brand_id,brand_name,rank,mention_rate,rank_change,by_ai:{...}}]}]} */
-function makeSampleEditions(seed){
- const r=rng32(seed);
- const bias={chatgpt:{top:.1,mid:0,new:-.3},claude:{top:0,mid:0,new:-.05},gemini:{top:-.08,mid:0,new:.35},naver:{top:0,mid:.03,new:.1}};
- const lat={};
- // 업종 순환: 주마다 큰 뉴스와 변동이 한두 업종에 몰리고, 그 업종이 매주 바뀝니다
- const hot=[[]];let prev=-1;
- for(let w=1;w<=NW;w++){let a;do{a=Math.floor(r()*SECTORS.length)}while(a===prev);const hs=[a];if(r()<.4){let b;do{b=Math.floor(r()*SECTORS.length)}while(b===a||b===prev);hs.push(b)}hot.push(hs);prev=a}
- SECTORS.forEach(sec=>{
-  const si=SECTORS.indexOf(sec);
-  sec.brands.forEach(([id,,base,kind])=>{const s=[base];for(let w=1;w<=NW;w++){const drift=kind==='new'?.025:kind==='top'?-.003:0;const amp=hot[w].includes(si)?1.3:.3;s.push(s[w-1]*(1+drift+gauss(r)*.05*amp))}lat[id]=s});
-  for(let w=1;w<=NW;w++){
-   if(!hot[w].includes(si))continue;
-   const n=r()<.5?2:1;
-   for(let k=0;k<n;k++){
-    const [id,,,kind]=sec.brands[Math.floor(r()*sec.brands.length)];
-    let m=(r()<.55?1:-1)*(.15+r()*.25);
-    if(kind==='new'&&m<0)m=-m;
-    for(let j=w;j<=NW;j++)lat[id][j]*=1+m;
-   }
-  }
- });
- const eds=[];
- for(let w=0;w<=NW;w++){
-  const d=new Date(2026,8,6+7*w);
-  eds.push({edition:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
-   categories:SECTORS.map(sec=>{
-    const rows=sec.brands.map(([id,name,,kind])=>{
-     const by={};let num=0,den=0;
-     AIS.forEach(a=>{const v=clamp(lat[id][w]*(1+bias[a.id][kind]+gauss(r)*.04),1,95);by[a.id]=r1(v);num+=v*a.w;den+=a.w});
-     return {brand_id:id,brand_name:name,mention_rate:r1(clamp(num/den,2,90)),by_ai:by};
-    }).sort((a,b)=>b.mention_rate-a.mention_rate);
-    rows.forEach((x,i)=>x.rank=i+1);
-    return {id:sec.id,name:sec.name,rankings:rows};
-   })});
- }
- eds.forEach((e,w)=>e.categories.forEach((c,ci)=>c.rankings.forEach(x=>{const p=w?eds[w-1].categories[ci].rankings.find(y=>y.brand_id===x.brand_id):null;x.rank_change=p?p.rank-x.rank:0})));
- return eds;
-}
 
 
 /* GenRank API 실시간 데이터: /api/genrank (Netlify 서버 함수가 키를 숨기고 대신 부릅니다).
@@ -899,11 +878,26 @@ function applyLive(j){
  SECTORS.forEach(sec=>sec.brands.forEach(b=>{b[4]=next[b[0]];b[2]=next[b[0]][0]}));
  REAL_WEEKS=weeks.slice();GR_LIVE=true;GR_STALE=!!j.stale;return true;
 }
+/* 데이터 상태 안내: 받는 중 / 느림 / 마지막 저장 값 / 오류 / 빈 응답을 화면 위 알림(#net)과 첫 화면 출처 줄에 띄웁니다. */
+let GR_STATUS='saved',GR_AT=null;
+function netShow(t,k){const n=document.getElementById('net');if(!n)return;n.textContent=t||'';n.dataset.k=k||'';n.hidden=!t}
+function atKo(iso){try{const d=new Date(iso);return d.toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function srcLabel(){
+ return {live:'GenRank API에서 방금 받은 값',stale:`GenRank API에서 마지막으로 받아 둔 값${GR_AT?`, ${atKo(GR_AT)} 받음`:''}`,timeout:'GenRank 응답이 늦어 페이지에 저장해 둔 값',error:'GenRank API에 닿지 못해 페이지에 저장해 둔 값',down:'GenRank API를 잠시 쓸 수 없어 페이지에 저장해 둔 값',empty:'GenRank 응답이 비어 있거나 모양이 달라 페이지에 저장해 둔 값'}[GR_STATUS]||'저장해 둔 값';
+}
 async function loadLive(){
  if(!/^https?:$/.test(location.protocol)||/claude\.(ai|site)|claudeusercontent/.test(location.hostname))return;
+ netShow('GenRank에서 이번 주 점수를 받는 중입니다…');
+ const slow=setTimeout(()=>netShow('GenRank 응답이 느립니다. 6초 안에 오지 않으면 페이지에 저장해 둔 실제 점수로 시작합니다.','slow'),2500);
  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
   const r=await fetch('/api/genrank',{signal:c.signal});clearTimeout(t);
-  if(r.ok)applyLive(await r.json());}catch(e){}
+  if(!r.ok)GR_STATUS=r.status===503?'down':'error';
+  else{const j=await r.json();if(applyLive(j)){GR_STATUS=j.stale?'stale':'live';GR_AT=j.fetched_at||null}else GR_STATUS='empty'}
+ }catch(e){GR_STATUS=e&&e.name==='AbortError'?'timeout':'error'}
+ clearTimeout(slow);
+ if(GR_STATUS==='live')netShow('');
+ else{const rg=`${wkKo(REAL_WEEKS[0])}~${wkKo(REAL_WEEKS[REAL_WEEKS.length-1])}`,why={stale:'GenRank에서 새 점수를 받지 못해',timeout:'GenRank 응답이 늦어',error:'GenRank API에 닿지 못해',down:'GenRank API를 잠시 쓸 수 없어',empty:'GenRank 응답이 비어 있거나 모양이 달라'}[GR_STATUS];
+  netShow(GR_STATUS==='stale'?`${why}, ${GR_AT?atKo(GR_AT)+'에 ':'마지막으로 '}받아 둔 점수로 진행합니다.`:`${why}, 페이지에 저장해 둔 실제 점수(${rg})로 시작합니다.`,'warn');setTimeout(()=>netShow(''),9000)}
 }
 
 /* GenRank 실제 점수를 에디션 모양으로 바꿔요. 순위는 게임 안 업종별 순위예요. */
@@ -1073,7 +1067,16 @@ function daySummary(prev,sun){
   return `<div style="--i:${1+k*4.5}"><span><b>${D.nameOf[id]}</b> ${h.q}주</span><span class="n"><span class="p0">${p0.toLocaleString('ko-KR')} → </span><b data-f="p" data-r0="${p0}" data-r1="${p1}">${p0.toLocaleString('ko-KR')}</b> <span class="${tone(c)}" data-f="c" data-r0="0" data-r1="${c}">${pct(0)}</span></span><span class="n ${tone(d)}"><b data-f="s" data-r0="0" data-r1="${d}">${sg(0)}</b></span><span class="n ${tone(t)}" data-f="s" data-r0="${t-d}" data-r1="${t}">${sg(t-d)}</span></div>`}).join('');
  return `<div class="cs"><div class="cs-h" style="--i:0"><span>보유 종목</span><span>${sun?'금 → 일':DAYS[S.day-1]+' → '+DAYS[S.day]}</span><span>하루 손익</span><span>누적 평가손익</span></div>${rows}<div class="cs-t" style="--i:${1+ids.length*4.5}"><span>${sun?'발표로 달라진 내 손익':DAYS[S.day-1]+'요일 대비 내 손익'}</span><b class="n ${tone(sum)}" data-f="s" data-r0="0" data-r1="${sum}">${sg(0)}</b></div></div>`;
 }
-function dayWipe(done,prev,nw,sun){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;wiping=true;curtain.style.setProperty('--bh',(bar.hidden?0:bar.offsetHeight)+'px');curtain.innerHTML=`<div class="cw${sun?' sun':''}"><b>${sun?'이번 주 정산':DAYS[S.day]+'요일 장'}</b><small>${S.week+1}주차 / ${NW}주</small>${nw?'':daySummary(prev||{},sun)}${sun?`<button class="go big" data-a="${S.week+1>=NW?'finish':'nextweek'}" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${S.week+1>=NW?'시즌 결과 보기':(S.week+2)+'주차 거래 시작'} →</button>`:`<button class="go big" data-a="resume" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${DAYS[S.day]}요일 거래 시작 →</button>`}</div><span class="wk" role="img" aria-label="${NW}주 중 ${S.week+1}주차" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${Array.from({length:NW},(_,k)=>`<i class="${k<S.week?'d':k===S.week?'c':''}${nw&&k===S.week?' mv':''}${nw&&k===S.week-1?' was':''}"></i>`).join('')}</span>`;rollRows(rm);curtain.removeAttribute('aria-hidden');curtain.classList.remove('on','down','skip');curtain.classList.toggle('sunmode',!!sun);{const n=Object.keys(prev||{}).length,bi=n?n*4.5+7:2;curtain.dataset.end=Date.now()+(rm?0:(.8+bi*.2+.55)*1000)}curtain.offsetWidth;curtain.classList.add('up');setTimeout(()=>{done();const b=curtain.querySelector('button');if(b)b.focus({preventScroll:true})},rm?0:550)}
+/* 일요일 정산 뒤 이어 할 일: 이번 발표 결과(실제 GenRank 점수)와 내 상황에 맞춘 다음 주 할 일 */
+function nextTodo(n){
+ const w=S.week,ch=id=>D.T[id][w+1]/D.T[id][w]-1;
+ const ids=D.brands.map(b=>b.id),top=ids.reduce((a,b)=>ch(b)>ch(a)?b:a),bot=ids.reduce((a,b)=>ch(b)<ch(a)?b:a);
+ const last=w+1>=NW,cashR=S.cash/assets(),rep=Object.keys(S.rep).some(k=>k.startsWith(w+':'));
+ const held=Object.keys(S.hold).filter(id=>ch(id)<0);
+ const todo=last?'시즌 결과에서 등급과 가장 잘 맞힌 AI를 확인하십시오.':!rep?'AI 애널리스트 리포트를 한 장 사서 다음 발표 방향을 미리 보십시오.':held.length?`이번 발표로 떨어진 ${D.nameOf[held[0]]}${held.length>1?` 등 ${held.length}종목`:''}은 월요일에 팔 수 있습니다.`:cashR>.6?`현금이 자산의 ${Math.round(cashR*100)}%입니다. 오를 종목에 더 실어 보십시오.`:'확실히 벌고 싶은 주에는 인사이더 정보를 사 볼 수 있습니다.';
+ return `<div class="todo" style="--i:${n?n*4.5+5:1}"><p><b>이번 발표 1등</b> ${D.nameOf[top]} <span class="n up">${pct(ch(top))}</span> · <b>꼴찌</b> ${D.nameOf[bot]} <span class="n dn">${pct(ch(bot))}</span></p><p><b>${last?'다음 할 일':'다음 주 할 일'}</b> ${todo}</p></div>`;
+}
+function dayWipe(done,prev,nw,sun){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;wiping=true;curtain.style.setProperty('--bh',(bar.hidden?0:bar.offsetHeight)+'px');curtain.innerHTML=`<div class="cw${sun?' sun':''}"><b>${sun?'이번 주 정산':DAYS[S.day]+'요일 장'}</b><small>${S.week+1}주차 / ${NW}주</small>${nw?'':daySummary(prev||{},sun)}${sun?nextTodo(Object.keys(prev||{}).length):''}${sun?`<button class="go big" data-a="${S.week+1>=NW?'finish':'nextweek'}" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${S.week+1>=NW?'시즌 결과 보기':(S.week+2)+'주차 거래 시작'} →</button>`:`<button class="go big" data-a="resume" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${DAYS[S.day]}요일 거래 시작 →</button>`}</div><span class="wk" role="img" aria-label="${NW}주 중 ${S.week+1}주차" style="--i:${Object.keys(prev||{}).length?Object.keys(prev||{}).length*4.5+7:2}">${Array.from({length:NW},(_,k)=>`<i class="${k<S.week?'d':k===S.week?'c':''}${nw&&k===S.week?' mv':''}${nw&&k===S.week-1?' was':''}"></i>`).join('')}</span>`;rollRows(rm);curtain.removeAttribute('aria-hidden');curtain.classList.remove('on','down','skip');curtain.classList.toggle('sunmode',!!sun);{const n=Object.keys(prev||{}).length,bi=n?n*4.5+7:2;curtain.dataset.end=Date.now()+(rm?0:(.8+bi*.2+.55)*1000)}curtain.offsetWidth;curtain.classList.add('up');setTimeout(()=>{done();const b=curtain.querySelector('button');if(b)b.focus({preventScroll:true})},rm?0:550)}
 function sunRise(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;wiping=true;curtain.style.setProperty('--bh',(bar.hidden?0:bar.offsetHeight)+'px');curtain.innerHTML=`<div class="cw sunr"><div class="rvin" style="--i:0">${viewReveal()}</div></div>`;curtain.removeAttribute('aria-hidden');curtain.classList.remove('on','down','skip');curtain.classList.add('sunmode');curtain._end=null;curtain.dataset.end=Date.now()+(rm?0:1400);curtain.offsetWidth;curtain.classList.add('up');curtain.scrollTop=0;setTimeout(()=>{render();const b=curtain.querySelector('[data-a=sunsum]');if(b)b.focus({preventScroll:true})},rm?0:550)}
 function rollRows(rm){
  const fmt={p:v=>Math.round(v).toLocaleString('ko-KR'),s:v=>(v>=0?'+':'')+Math.round(v).toLocaleString('ko-KR')+'원',c:v=>pct(v)};
@@ -1133,22 +1136,41 @@ function renderBar(){
  bar.innerHTML=`<div class="when"><b>${S.week+1}주차</b> (${DAYS[S.day]}) / ${NW}주 <small>다음 발표 ${D.dates[S.week+1]} (일)</small></div>
  <button class="go" data-a="next">${last?'일요일 순위 발표 보기':`${DAYS[S.day+1]}요일로 넘어가기`} →</button>`;
 }
+/* 내 기록: 시즌을 끝낼 때마다 이 브라우저에 저장 (최고 등급·수익률, 플레이 횟수, 마지막으로 한 시즌) */
+const REC_KEY='brand-ex-record';
+const gradeOf=ret=>ret>=.4?'S':ret>=.2?'A':ret>=.08?'B':ret>=0?'C':'D';
+function loadRec(){try{return JSON.parse(localStorage.getItem(REC_KEY))||{}}catch(e){return{}}}
+function saveRec(r){try{localStorage.setItem(REC_KEY,JSON.stringify(r))}catch(e){}}
+const lastWk=()=>REAL_WEEKS[REAL_WEEKS.length-1];
+const mdKo=s=>{const [,m,d]=s.split('-').map(Number);return `${m}월 ${d}일`};
+const nextWk=()=>{const t=new Date(lastWk()+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+7);return t.toISOString().slice(0,10)};
+function seasonNote(r){
+ if(r.last&&r.last.season&&r.last.season!==lastWk())return `<p class="snote new"><b>새 시즌이 열렸습니다.</b> GenRank 점수가 ${mdKo(lastWk())} 주까지 들어와, 지난번과 다른 8주로 거래합니다.</p>`;
+ return `<p class="snote">GenRank 점수는 매주 새로 나옵니다. ${mdKo(nextWk())} 주 점수가 들어오면 8주가 한 주씩 밀린 새 시즌이 열립니다.</p>`;
+}
+function recLine(r){
+ if(!r.plays)return '';
+ return `<p class="rec">내 기록: 최고 등급 <b>${r.best.g}</b> <span class="n ${tone(r.best.ret)}">${pct(r.best.ret)}</span> · 시즌 ${r.plays}번 완주</p>`;
+}
 function viewIntro(){
+ const r=loadRec(),cont=S.week||S.day||S.trades||S.spent;
  return `<section class="intro">
  <div class="hero">
   <h1>AI가 추천하는 브랜드가<br>곧 오르는 주식입니다</h1>
-  <p>AI 서비스들이 매주 어떤 브랜드를 추천하는지 집계한 GenRank 순위를 주가로 바꾼 거래소입니다. 다음 일요일 발표에서 순위가 오를 브랜드를 미리 사 두십시오.</p>
+  <p>AI가 어떤 브랜드를 추천하는지 궁금하다면, 매주 일요일 GenRank 새 점수가 나올 때 5분이면 한 판입니다. 다음 발표에서 점수가 오를 브랜드를 미리 사 두십시오.</p>
+  <div class="cta start-cta"><button class="go big" data-a="start">${cont?`${S.week+1}주차 ${DAYS[S.day]}요일부터 이어 하기`:'8주 시즌 시작하기'}</button>${cont?'<button class="ghost" data-a="again">처음부터 하기</button>':''}</div>
+  ${recLine(r)}${seasonNote(r)}
+  <details class="howto"><summary>게임 방법 보기</summary>
   <ol class="steps">
    <li><b>브랜드가 주식입니다.</b> 라면·커피·외식·운동화·과자 다섯 업종, 30개 종목이 있습니다. 매주 발표되는 GenRank 점수(AI가 그 브랜드를 얼마나 추천하는지)가 그 주식의 진짜 가치입니다.</li>
    <li><b>월·수·금에 거래합니다.</b> 그동안 다른 투자자들 때문에 값이 출렁이다가, 일요일 순위 발표 때 진짜 가치로 맞춰집니다. 큰 뉴스가 몰리는 업종은 주마다 바뀝니다.</li>
    <li><b>힌트를 읽습니다.</b> 헤드라인은 무료지만 애매한 것도, 미끼도 있습니다. AI 애널리스트 리포트는 돈이 들고, 업종마다 잘 맞히는 AI가 다릅니다. 틀리지 않는 정보를 파는 인사이더도 있지만, 값이 내 총자산의 30%입니다.</li>
-  </ol>
+  </ol></details>
  </div>
+ <div class="duelw"><h2>AI 넷의 적중률 대결</h2><p>ChatGPT, Claude, Gemini, 네이버 클로바가 애널리스트로 나와 다음 일요일 GenRank 점수를 점칩니다. 넷은 성격이 다르고 업종마다 잘 맞히는 AI가 달라서, 누구 리포트를 살지 고르는 게 실력입니다. 틀리지 않는 인사이더도 있지만 값이 총자산의 30%입니다. 시즌이 끝나면 업종별로 가장 잘 맞힌 AI가 공개됩니다.</p></div>
  <div class="cast">${AIS.map(a=>`<div class="an" style="--ac:${a.col}"><div class="ah">${avatar(a)}<div><b>${a.name}</b> <em>${a.type}</em></div></div><p class="ds">${a.desc}</p></div>`).join('')}<section class="ins"><div class="ah">${hood()}<div><b>인사이더</b> <em>암시장 정보상</em></div></div><p>다음 발표를 정확히 귀띔합니다. 대신 값이 내 총자산의 30%라 부자도 아프게 냅니다.</p></section></div>
  </section>
- 
- <div class="cta start-cta"><button class="go big" data-a="start">${S.week||S.day||S.trades||S.spent?`${S.week+1}주차 ${DAYS[S.day]}요일부터 이어 하기`:'8주 시즌 시작하기'}</button>${S.week||S.day||S.trades||S.spent?'<button class="ghost" data-a="again">처음부터 하기</button>':''}</div>
- <p class="sample">순위와 점수는 GenRank.com의 실제 데이터입니다(${wkKo(REAL_WEEKS[0])}~${wkKo(REAL_WEEKS[REAL_WEEKS.length-1])}, ${GR_LIVE?(GR_STALE?'GenRank API에서 마지막으로 받아 둔 값':'GenRank API에서 방금 받은 값'):'저장해 둔 값'}). 기사, 애널리스트 리포트, 인사이더 정보는 게임용으로 지어낸 것입니다. 출처: GenRank.com</p>`;
+ <p class="sample">순위와 점수는 GenRank.com의 실제 데이터입니다(${wkKo(REAL_WEEKS[0])}~${wkKo(REAL_WEEKS[REAL_WEEKS.length-1])}, ${srcLabel()}). 기사, 애널리스트 리포트, 인사이더 정보는 게임용으로 지어낸 것입니다. 출처: GenRank.com</p>`;
 }
 function hood(size=40){return pxAvatar('insider','#ffc844',size)+`<svg class="av av-o" width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5c8a"/><path d="M8 36 Q8 8 20 7 Q32 8 32 36 Z" fill="#0a2540"/><ellipse cx="20" cy="21" rx="7.5" ry="9" fill="#1b3a5e"/><rect x="13" y="18" width="14" height="4" rx="2" fill="#ff5c8a"/></svg>`}
 function chart(id){
@@ -1253,8 +1275,58 @@ function viewReveal(){
   <div class="rvs">${secs}</div>
  </div><div class="rv-out"><button class="go big" data-a="sunsum">내 손익 보기 →</button></div>`;
 }
+/* 8주 GenRank 점수에서 찾은 발견 (가장 오른·떨어진 브랜드, 1위 교체, 업종 변동성). 서버 페이지(shared/findings.mjs)와 같은 계산이에요. */
+function findings(secs, weeks){
+ const L=weeks.length-1, out={};
+ const all=[];secs.forEach(sc=>sc.brands.forEach(b=>all.push({...b,sec:sc.id,secName:sc.name})));
+ const rankAt=(sc,w)=>sc.brands.slice().sort((a,b)=>b.s[w]-a.s[w]).map(b=>b.id);
+ const rk=(sc,id,w)=>rankAt(sc,w).indexOf(id)+1;
+ const secOf=id=>secs.find(sc=>sc.brands.some(b=>b.id===id));
+ const lost=(b)=>{const sc=secOf(b.id);if(rankAt(sc,0)[0]!==b.id||rankAt(sc,L)[0]===b.id)return null;for(let w=1;w<=L;w++){const t=rankAt(sc,w)[0];if(t!==b.id)return{w,to:sc.brands.find(x=>x.id===t)}}return null};
+ const mv=b=>({id:b.id,name:b.name,sec:b.sec,secName:b.secName,a:b.s[0],b:b.s[L],d:b.s[L]-b.s[0],r:b.s[L]/b.s[0],s:b.s,rk0:rk(secOf(b.id),b.id,0),rk1:rk(secOf(b.id),b.id,L)});
+ const byD=all.slice().sort((x,y)=>(y.s[L]-y.s[0])-(x.s[L]-x.s[0]));
+ out.rise=mv(byD[0]);
+ out.fall=mv(byD[byD.length-1]);out.fall.lost=lost(byD[byD.length-1]);
+ const byR=all.slice().sort((x,y)=>y.s[L]/y.s[0]-x.s[L]/x.s[0]);
+ if(byR[0].id!==byD[0].id&&byR[0].s[L]/byR[0].s[0]>=1.5)out.fast=mv(byR[0]);
+ out.leaders=secs.map(sc=>{const seq=weeks.map((_,w)=>rankAt(sc,w)[0]);let n=0;const at=[];for(let w=1;w<=L;w++)if(seq[w]!==seq[w-1]){n++;at.push(w)}const nm=id=>sc.brands.find(b=>b.id===id);return{sec:sc.id,secName:sc.name,from:nm(seq[0]),to:nm(seq[L]),changes:n,at,holders:[...new Set(seq)].map(nm)}});
+ out.vol=secs.map(sc=>{let t=0,c=0;sc.brands.forEach(b=>{for(let w=1;w<=L;w++){t+=Math.abs(b.s[w]/b.s[w-1]-1);c++}});return{sec:sc.id,secName:sc.name,v:t/c}}).sort((a,b)=>b.v-a.v);
+ let best=null;for(let w=1;w<=L;w++){let t=0;secs.forEach(sc=>{const a=rankAt(sc,w-1),b=rankAt(sc,w);sc.brands.forEach(x=>{t+=Math.abs(a.indexOf(x.id)-b.indexOf(x.id))})});if(!best||t>best.t)best={w,t}}
+ out.shake=best;
+ return out;
+}
+function findingsHtml(f, weeks, ln, only){
+ const L=weeks.length-1;
+ const wk=s=>{const [,m,d]=s.split('-').map(Number);return `${m}월 ${d}일`};
+ const n1=x=>x.toFixed(1), sg=x=>(x>=0?'+':'-')+Math.abs(x).toFixed(1), pc=x=>(x>=0?'+':'-')+Math.abs(Math.round(x*100))+'%';
+ const ja=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0?a:b}, jo=(w,a,b)=>w+ja(w,a,b);
+ const ser=m=>`<small>주별 점수: ${m.s.map(n1).join(' · ')}</small>`;
+ const li=[];
+ const R=f.rise;
+ li.push(`<li><b>${R.d>0?'가장 크게 오른 브랜드':'가장 잘 버틴 브랜드'}</b> ${R.secName} ${ln.e(R.id,R.name)}: ${n1(R.a)}점 → ${n1(R.b)}점 (${sg(R.d)}점, ${pc(R.r-1)}).${R.rk0!==R.rk1?` 업종 ${R.rk0}위에서 ${R.rk1}위가 됐습니다.`:''}${ser(R)}</li>`);
+ const F=f.fall;
+ li.push(`<li><b>가장 크게 떨어진 브랜드</b> ${F.secName} ${ln.e(F.id,F.name)}: ${n1(F.a)}점 → ${n1(F.b)}점 (${sg(F.d)}점, ${pc(F.r-1)}).${F.lost?` ${wk(weeks[F.lost.w])} 주에 업종 1위를 ${F.lost.to.name}에 내줬습니다.`:F.rk0!==F.rk1?` 업종 ${F.rk0}위에서 ${F.rk1}위로 내려갔습니다.`:''}${ser(F)}</li>`);
+ if(f.fast){const X=f.fast;li.push(`<li><b>가장 빨리 큰 브랜드</b> ${X.secName} ${ln.e(X.id,X.name)}: ${n1(X.a)}점 → ${n1(X.b)}점, ${X.r.toFixed(1)}배.${X.rk0!==X.rk1?` 업종 ${X.rk0}위에서 ${X.rk1}위로 올라왔습니다.`:''}${ser(X)}</li>`)}
+ const ch=f.leaders.filter(l=>l.from.id!==l.to.id);
+ if(only){const l=f.leaders[0],hs=l.holders;li.push(`<li><b>업종 1위</b> ${l.changes===1?`${wk(weeks[l.at[0]])} 주에 ${ln.e(l.from.id,l.from.name)}에서 ${ln.e(l.to.id,l.to.name)}${jo(l.to.name,'으로','로').slice(l.to.name.length)} 1위가 바뀌었습니다.`:l.changes?`8주 동안 1위가 ${l.changes}번 바뀌었습니다. ${hs.map(h=>ln.e(h.id,h.name)).join(', ')}${ja(hs[hs.length-1].name,'이','가')} 돌아가며 1위를 했고, 마지막 주 1위는 ${l.to.name}입니다.`:`8주 내내 ${ln.e(l.from.id,l.from.name)}${ja(l.from.name,'이','가')} 1위를 지켰습니다.`}</li>`);
+  if(only.vol){const V=only.vol,i=V.findIndex(v=>v.sec===l.sec);li.push(`<li><b>출렁임</b> 브랜드 점수가 한 주에 평균 ${(V[i].v*100).toFixed(1)}%씩 움직였습니다. ${i===0?`${V.length}개 업종 중 가장 많이 출렁인 업종입니다.`:i===V.length-1?`${V.length}개 업종 중 가장 잔잔한 업종입니다.`:`${V.length}개 업종 중 ${i+1}번째로 많이 출렁였습니다.`}<small>업종별 주간 평균 변동: ${V.map(v=>`${v.secName} ${(v.v*100).toFixed(1)}%`).join(' · ')}</small></li>`)}
+ }
+ else{
+  const most=f.leaders.slice().sort((a,b)=>b.changes-a.changes)[0];
+  li.push(`<li><b>1위가 바뀐 업종</b> ${f.leaders.length}곳 중 ${ch.length}곳: ${ch.map(l=>`${ln.c(l.sec,l.secName)} ${l.from.name} → ${l.to.name}`).join(', ')}.${most.changes>1?` 1위가 가장 자주 바뀐 곳은 ${jo(most.secName,'으로','로')}, 8주 동안 ${most.changes}번 바뀌었습니다.`:''}</li>`);
+  const V=f.vol,hi=V[0],lo=V[V.length-1];
+  li.push(`<li><b>가장 출렁인 업종</b> ${ln.c(hi.sec,hi.secName)}: 브랜드 점수가 한 주에 평균 ${(hi.v*100).toFixed(1)}%씩 움직였습니다. 가장 잔잔한 ${jo(lo.secName,'은','는')} ${(lo.v*100).toFixed(1)}%입니다.<small>업종별 주간 평균 변동: ${V.map(v=>`${v.secName} ${(v.v*100).toFixed(1)}%`).join(' · ')}</small></li>`);
+  if(f.shake)li.push(`<li><b>순위가 가장 많이 뒤바뀐 주</b> ${wk(weeks[f.shake.w])} 주: ${f.leaders.length}개 업종 순위가 합쳐서 ${f.shake.t}칸 움직였습니다.</li>`);
+ }
+ return li.join('');
+}
+function viewFinds(){
+ const secs=SECTORS.map(sc=>({id:sc.id,name:sc.name,brands:sc.brands.map(b=>({id:b[0],name:b[1],s:b[4]}))}));
+ const w=REAL_WEEKS;
+ return `<h2>이번 시즌, GenRank 데이터에서 드러난 것</h2><p class="fsub">${wkKo(w[0])} ~ ${wkKo(w[w.length-1])} 실제 GenRank 주간 점수로 계산했습니다. 순위는 게임 종목 6개 안의 순위예요.</p><ul class="finds">${findingsHtml(findings(secs,w),w,{e:(id,n)=>grE(id,n)||n,c:(sid,n)=>grC(sid,n)||n})}</ul>`;
+}
 function viewEnd(){
- const tot=assets(),ret=tot/START-1,g=ret>=.4?'S':ret>=.2?'A':ret>=.08?'B':ret>=0?'C':'D';
+ const tot=assets(),ret=tot/START-1,g=gradeOf(ret),rc=loadRec();
  const cnt={};Object.keys(S.rep).forEach(k=>{const a=k.split(':')[2];cnt[a]=(cnt[a]||0)+1});
  const fav=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
  const best=D.sectors.map(s=>{const b=AIS.map(a=>[a,avgAcc(s.id,a.id,NW)]).sort((x,y)=>y[1]-x[1])[0];return `<li><span>${s.name}</span><b>${b[0].name}</b><span class="n">${Math.round(b[1]*100)}%</span></li>`}).join('');
@@ -1264,9 +1336,14 @@ function viewEnd(){
    <h1>8주 동안 <span class="${tone(ret)}">${pct(ret)}</span></h1>
    <p>최종 자산 <b class="n">${won(tot)}</b>. 같은 기간 ${D.brands.length}개 종목을 똑같이 나눠 샀다면 <b class="n ${tone(D.bench)}">${pct(D.bench)}</b>였습니다.</p>
    <p>정보 사는 데 <b class="n">${won(S.spent)}</b> 썼고${S.tips?`(인사이더 ${S.tips}번 포함)`:''}, ${S.trades}번 거래했습니다.${fav?` 가장 많이 리포트를 산 애널리스트는 ${aiById[fav[0]].name}입니다.`:''}</p>
+   ${rc.plays?`<p class="rec">${S.newBest?'<b class="nb">새 최고 기록</b> ':''}최고 등급 <b>${rc.best.g}</b> <span class="n ${tone(rc.best.ret)}">${pct(rc.best.ret)}</span> · 시즌 ${rc.plays}번 완주</p>`:''}
    <h2>업종별로 가장 잘 맞힌 애널리스트</h2>
    <ul class="best">${best}</ul>
+   ${viewFinds()}
+   ${seasonNote({})}
+   ${(()=>{const ov=AIS.map(a=>[a,D.sectors.reduce((t,s)=>t+avgAcc(s.id,a.id,NW),0)/D.sectors.length]).sort((x,y)=>y[1]-x[1])[0];return `<p class="next"><b>다음 판 할 일</b> 이번 시즌 전체에서 가장 잘 맞힌 AI는 ${ov[0].name}(평균 적중률 ${Math.round(ov[1]*100)}%)입니다. 다음 판엔 업종별로 잘 맞힌 애널리스트의 리포트부터 사 보십시오.</p>`})()}
    <div class="cta"><button class="ghost big" data-a="home">처음 화면</button><button class="go big" data-a="newseason">다시 하기</button></div>
+   <div class="cta sh"><button class="ghost" data-a="share">내 결과 복사하기</button></div>
   </div>
  </section><p class="sample">순위·점수 출처: GenRank.com. 기사와 리포트는 게임용으로 지어낸 것입니다.</p>`;
 }
@@ -1286,7 +1363,8 @@ const act={
  sunsum(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,prev=(S.last&&S.last.prev)||{};if(!curtain.classList.contains('up')){modal.hidden=true;dayWipe(()=>{},prev,false,true);return}curtain.classList.add('keep');const cw=curtain.querySelector('.cw');if(!cw||cw.classList.contains('sout'))return;cw.classList.add('sout');setTimeout(()=>{dayWipe(()=>{},prev,false,true);const n=curtain.querySelector('.cw');if(n&&!rm)n.classList.add('slin');curtain.scrollTop=0},rm?0:380)},
  resume(){curtainDown()},
  nextweek(){if(wiping&&!curtain.classList.contains('up'))return;S.week++;S.day=0;S.phase='trade';render();scrollTo(0,0);curtainDown()},
- finish(){curtainDown();S.phase='end';render();scrollTo(0,0)},
+ finish(){curtainDown();const ret=assets()/START-1,g=gradeOf(ret),r=loadRec();r.plays=(r.plays||0)+1;S.newBest=!r.best||ret>r.best.ret;if(S.newBest)r.best={g,ret,season:lastWk()};r.last={g,ret,season:lastWk()};saveRec(r);S.phase='end';render();scrollTo(0,0)},
+ share(){const ret=assets()/START-1,u=/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin+'/':'https://brand-exchange.netlify.app/';const ov=AIS.map(a=>[a,D.sectors.reduce((t,s)=>t+avgAcc(s.id,a.id,NW),0)/D.sectors.length]).sort((x,y)=>y[1]-x[1])[0];const t=`브랜드 증권거래소 8주 시즌 ${gradeOf(ret)} 등급 (${pct(ret)}). 이번 시즌 AI 적중률 대결 1위는 ${ov[0].name}. AI가 추천하는 브랜드로 하는 주식 게임 ${u}`;const ok=()=>toast('결과를 복사했습니다'),no=()=>toast('복사하지 못했습니다');try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}},
  again(){S=fresh(S.seed);S.phase='trade';render();scrollTo(0,0)},
  newseason(){const seed=Math.floor(Math.random()*1e9)+1;S=fresh(seed);D=buildSeason(seed);S.phase='trade';render();scrollTo(0,0)}
 };
@@ -1334,7 +1412,7 @@ const SFX=(()=>{let ctx=null,out=null,on=true;
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[data-a],.rows .row:not(.th)');if(!b||b.disabled)return;if(b.dataset&&SPECIAL.has(b.dataset.a))return;SFX.play('click')},true);
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#curtain')&&curtain.classList.contains('up')&&!curtain.classList.contains('skip')&&Date.now()<+curtain.dataset.end){curtain.classList.add('skip');if(curtain._end)curtain._end();return}let b=e.target.closest('[data-a]');if(!b&&!e.target.closest('.bt')){const r=e.target.closest('.rows .row:not(.th)');b=r&&r.querySelector('button.nm')}if(!b||b.disabled)return;const f=act[b.dataset.a];if(f)f(b.dataset.v)});
-function boot(data){S=data&&data.seed&&data.v===2?data:fresh(20260906);{const pm=location.pathname.match(/^\/s\/([a-z]+)/);if(pm&&SECTORS.some(s=>s.id===pm[1]))S.sec=pm[1];}D=buildSeason(S.seed);render();if(S.phase==='reveal')sunRise()}
+function boot(data){S=data&&data.seed&&data.v===2?data:fresh(20260906);{const pm=location.pathname.match(/^\/s\/([a-z]+)/);if(pm&&SECTORS.some(s=>s.id===pm[1]))S.sec=pm[1];const pb=location.pathname.match(/^\/b\/([a-z]+)/),sb=pb&&SECTORS.find(s=>s.brands.some(b=>b[0]===pb[1]));if(sb){S.sec=sb.id;S.opens={[pb[1]]:1}}}D=buildSeason(S.seed);render();if(S.phase==='reveal')sunRise()}
 const hot=window.claude?.hot;
 loadLive().finally(()=>{if(hot&&hot.ready)hot.ready(boot);else boot(hot?.data??{});});
 }
